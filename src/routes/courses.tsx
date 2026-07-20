@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, LayoutGrid, List, ChevronRight } from "lucide-react";
 import { SiteLayout } from "@/components/layout/site-layout";
@@ -6,8 +6,16 @@ import { courses, categories } from "@/lib/mock-data";
 import { CourseCard } from "@/components/shared/course-card";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { matchesCourseQuery } from "@/lib/course-search";
+
+type CoursesSearch = {
+  q?: string;
+};
 
 export const Route = createFileRoute("/courses")({
+  validateSearch: (search: Record<string, unknown>): CoursesSearch => ({
+    q: typeof search.q === "string" ? search.q : undefined,
+  }),
   component: CoursesPage,
   head: () => ({
     meta: [
@@ -20,17 +28,28 @@ export const Route = createFileRoute("/courses")({
 });
 
 function CoursesPage() {
+  const navigate = useNavigate({ from: Route.fullPath });
+  const { q = "" } = Route.useSearch();
   const [selected, setSelected] = useState<string[]>([]);
-  const [query, setQuery] = useState("");
   const [view, setView] = useState<"grid" | "list">("grid");
+
+  const setQuery = (next: string) => {
+    void navigate({
+      search: (prev) => {
+        const value = next.trim();
+        return value ? { ...prev, q: value } : { ...prev, q: undefined };
+      },
+      replace: true,
+    });
+  };
 
   const filtered = useMemo(() => {
     return courses.filter((c) => {
-      if (query && !c.title.toLowerCase().includes(query.toLowerCase())) return false;
+      if (!matchesCourseQuery(c, q)) return false;
       if (selected.length && !selected.includes(c.categorySlug)) return false;
       return true;
     });
-  }, [query, selected]);
+  }, [q, selected]);
 
   const toggle = (slug: string) =>
     setSelected((s) => (s.includes(slug) ? s.filter((x) => x !== slug) : [...s, slug]));
@@ -50,7 +69,14 @@ function CoursesPage() {
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
               <h1 className="font-display text-4xl sm:text-5xl font-black tracking-tight">Courses</h1>
-              <p className="mt-2 text-sm text-muted-foreground">Showing {filtered.length} of {courses.length} results</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Showing {filtered.length} of {courses.length} results
+                {q.trim() ? (
+                  <>
+                    {" "}for “<span className="text-foreground font-medium">{q.trim()}</span>”
+                  </>
+                ) : null}
+              </p>
             </div>
             <div className="flex items-center gap-2">
               <div className="hidden sm:flex rounded-full border border-border bg-card p-1">
@@ -62,14 +88,14 @@ function CoursesPage() {
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
-            {/* Sidebar */}
             <aside className="space-y-6 lg:sticky lg:top-28 self-start">
               <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <input
-                    value={query}
+                    value={q}
                     onChange={(e) => setQuery(e.target.value)}
+                    type="search"
                     placeholder="Search courses…"
                     className="w-full rounded-full border border-border bg-background pl-10 pr-4 py-2.5 text-sm"
                   />
@@ -109,7 +135,14 @@ function CoursesPage() {
               {filtered.map((c, i) => <CourseCard key={c.id} course={c} index={i} />)}
               {filtered.length === 0 && (
                 <div className="col-span-full rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
-                  No courses match your filters.
+                  No courses match “{q.trim() || "your filters"}”.
+                  {q.trim() ? (
+                    <div className="mt-4">
+                      <Button variant="outline" className="rounded-full" onClick={() => setQuery("")}>
+                        Clear search
+                      </Button>
+                    </div>
+                  ) : null}
                 </div>
               )}
             </div>

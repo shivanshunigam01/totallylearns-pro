@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Search, ChevronDown, CreditCard, Sparkles, Briefcase, Cloud, ShieldCheck, BarChart3, Infinity as InfinityIcon, Network, Settings2, BadgeCheck, Zap } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
@@ -20,9 +20,20 @@ const navLinks = [
 ] as const;
 
 export function Header() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const goSearch = (value = searchQuery) => {
+    const q = value.trim();
+    setMobileOpen(false);
+    void navigate({
+      to: "/courses",
+      search: q ? { q } : {},
+    });
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -35,14 +46,14 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full">
       <AnnouncementBar />
       <div
-        className={`transition-all duration-300 ${
+        className={`transition-all duration-300 border-b ${
           scrolled
-            ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-[0_4px_24px_-8px_rgba(212,175,55,0.18)]"
-            : "bg-background/60 backdrop-blur-md border-b border-transparent"
+            ? "bg-[oklch(0.16_0.02_80)]/95 backdrop-blur-xl border-white/10 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.45)]"
+            : "bg-[oklch(0.16_0.02_80)] border-white/10"
         }`}
       >
-        <div className="container-page flex h-24 items-center gap-3 lg:gap-6">
-          <Logo size={96} />
+        <div className="container-page flex h-[97px] items-center gap-3 pb-px lg:gap-6">
+          <Logo size={92} />
 
           {/* Categories dropdown */}
           <div
@@ -50,7 +61,7 @@ export function Header() {
             onMouseEnter={() => setMegaOpen(true)}
             onMouseLeave={() => setMegaOpen(false)}
           >
-            <button className="flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm font-medium hover:border-gold/50 hover:text-foreground transition">
+            <button className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 hover:border-gold/50 hover:text-gold transition">
               Categories <ChevronDown className="h-3.5 w-3.5" />
             </button>
             <AnimatePresence>
@@ -92,17 +103,25 @@ export function Header() {
           </div>
 
           {/* Search */}
-          <div className="hidden md:flex flex-1 max-w-md">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              goSearch();
+            }}
+            className="hidden md:flex flex-1 max-w-md"
+          >
             <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50" />
               <input
                 type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search courses, certifications…"
-                className="w-full rounded-full border border-border bg-card/60 pl-10 pr-14 py-2 text-sm outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20 transition"
+                className="w-full rounded-full border border-white/15 bg-white/5 pl-10 pr-14 py-2 text-sm text-white placeholder:text-white/45 outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20 transition"
               />
-              <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 hidden lg:inline-flex h-5 items-center rounded border border-border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground">⌘K</kbd>
+              <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 hidden lg:inline-flex h-5 items-center rounded border border-white/15 bg-white/10 px-1.5 font-mono text-[10px] text-white/55">⌘K</kbd>
             </div>
-          </div>
+          </form>
 
           {/* Desktop nav */}
           <nav className="hidden xl:flex items-center gap-1">
@@ -110,9 +129,9 @@ export function Header() {
               <Link
                 key={l.to}
                 to={l.to}
-                activeProps={{ className: "text-[oklch(0.55_0.12_85)]" }}
-                inactiveProps={{ className: "text-foreground/75" }}
-                className="rounded-full px-3 py-2 text-sm font-medium hover:text-[oklch(0.55_0.12_85)] transition"
+                activeProps={{ className: "text-gold" }}
+                inactiveProps={{ className: "text-white/75" }}
+                className="rounded-full px-3 py-2 text-sm font-medium hover:text-gold transition"
               >
                 {l.label}
               </Link>
@@ -120,7 +139,7 @@ export function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            <Button asChild variant="outline" className="hidden sm:inline-flex rounded-full border-gold/40 text-foreground hover:bg-gold hover:text-gold-foreground">
+            <Button asChild variant="outline" className="hidden sm:inline-flex rounded-full border-gold/50 bg-transparent text-gold hover:bg-gold hover:text-gold-foreground">
               <a href={siteContact.paymentUrl} target="_blank" rel="noopener noreferrer">
                 <CreditCard className="mr-1.5 h-4 w-4" /> Pay
               </a>
@@ -133,7 +152,7 @@ export function Header() {
             <button
               aria-label="Open menu"
               onClick={() => setMobileOpen(true)}
-              className="xl:hidden grid h-10 w-10 place-items-center rounded-full border border-border bg-card/60"
+              className="xl:hidden grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/5 text-white"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -161,10 +180,22 @@ export function Header() {
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <div className="relative mt-6">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  goSearch();
+                }}
+                className="relative mt-6"
+              >
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <input className="w-full rounded-full border border-border bg-card/60 pl-10 pr-4 py-2.5 text-sm" placeholder="Search…" />
-              </div>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full rounded-full border border-border bg-card/60 pl-10 pr-4 py-2.5 text-sm"
+                  placeholder="Search courses…"
+                />
+              </form>
               <nav className="mt-6 flex flex-col gap-1">
                 {navLinks.map((l) => (
                   <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-3 text-base font-medium hover:bg-muted transition">

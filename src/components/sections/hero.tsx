@@ -1,10 +1,22 @@
 import { motion } from "framer-motion";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowRight, Play, Search, Sparkles, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { images } from "@/lib/mock-data";
 
 export function Hero() {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+
+  const goSearch = () => {
+    const q = query.trim();
+    void navigate({
+      to: "/courses",
+      search: q ? { q } : {},
+    });
+  };
+
   return (
     <section className="relative overflow-hidden bg-hero-mesh">
       <div className="absolute inset-0 -z-10 opacity-[0.35] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]">
@@ -43,7 +55,10 @@ export function Hero() {
           </motion.p>
 
           <motion.form
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={(e) => {
+              e.preventDefault();
+              goSearch();
+            }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25 }}
@@ -53,11 +68,13 @@ export function Hero() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
                 placeholder="Try 'PMP', 'AWS', 'Azure AZ-104'…"
                 className="w-full rounded-full border border-border bg-card pl-11 pr-4 py-3.5 text-sm shadow-soft outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20"
               />
             </div>
-            <Button size="lg" className="rounded-full h-auto bg-gold text-gold-foreground hover:bg-gold/90 shadow-gold px-6 font-semibold">
+            <Button type="submit" size="lg" className="rounded-full h-auto bg-gold text-gold-foreground hover:bg-gold/90 shadow-gold px-6 font-semibold">
               Search courses <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
           </motion.form>

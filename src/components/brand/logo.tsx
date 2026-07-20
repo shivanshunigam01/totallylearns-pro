@@ -3,15 +3,16 @@ import logo from "@/assets/totallylearns-logo.png";
 
 export function Logo({ className = "", size = 96 }: { className?: string; size?: number }) {
   return (
-    <Link to="/" className={`inline-flex shrink-0 items-center ${className}`}>
+    <Link to="/" className={`inline-flex shrink-0 items-center ${className}`} aria-label="TotallyLearns home">
       <img
         src={logo}
         alt="TotallyLearns — Growth Matters"
-        width={size}
+        width={Math.round(size * 1.6)}
         height={size}
-        style={{ height: size, width: "auto" }}
-        className="object-contain drop-shadow-[0_4px_12px_rgba(212,175,55,0.35)]"
+        style={{ height: size, width: "auto", maxWidth: "min(280px, 55vw)" }}
+        className="object-contain object-left"
         loading="eager"
+        decoding="async"
       />
     </Link>
   );
