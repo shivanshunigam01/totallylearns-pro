@@ -1,9 +1,9 @@
-import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Star, Users, Clock, BookOpen, Play, Heart, ArrowRight } from "lucide-react";
 import type { Course } from "@/lib/mock-data";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/utils";
+import { siteContact } from "@/lib/site-config";
 
 export function CourseCard({ course, index = 0 }: { course: Course; index?: number }) {
   const discount = course.originalPrice ? Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100) : 0;
@@ -57,7 +57,9 @@ export function CourseCard({ course, index = 0 }: { course: Course; index?: numb
             </div>
           </div>
           <Button asChild size="sm" className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 font-semibold">
-            <Link to="/courses"><Play className="mr-1 h-3.5 w-3.5" /> Enroll</Link>
+            <a href={siteContact.paymentUrl} target="_blank" rel="noopener noreferrer">
+              <Play className="mr-1 h-3.5 w-3.5" /> Enroll
+            </a>
           </Button>
         </div>
       </div>

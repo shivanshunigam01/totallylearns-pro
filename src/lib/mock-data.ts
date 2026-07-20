@@ -1,11 +1,11 @@
-/** Curated Unsplash CDN images for courses, blogs, and marketing sections. */
+/** Local images in /public for reliable loading across all sections. */
 export const images = {
-  hero: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&h=1200&q=80",
-  about: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&h=900&q=80",
-  contact: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&h=750&q=80",
-  voucher: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&h=700&q=80",
-  learning: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&h=800&q=80",
-  classroom: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&h=800&q=80",
+  hero: "/hero.jpg",
+  about: "/images/about.jpg",
+  contact: "/images/contact.jpg",
+  voucher: "/images/voucher.jpg",
+  learning: "/images/learning.jpg",
+  classroom: "/images/classroom.jpg",
 } as const;
 
 export type Course = {
@@ -40,10 +40,10 @@ export const courses: Course[] = [
     lessons: 152,
     duration: "48h",
     difficulty: "Intermediate",
-    price: 54999,
-    originalPrice: 69999,
+    price: 649,
+    originalPrice: 849,
     gradient: "from-rose-700 via-red-800 to-red-950",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&h=560&q=80",
+    image: "/images/security.jpg",
     short: "Launch your cybersecurity career with our ultimate Security+ training.",
   },
   {
@@ -58,10 +58,10 @@ export const courses: Course[] = [
     lessons: 79,
     duration: "22h",
     difficulty: "Beginner",
-    price: 12999,
-    originalPrice: 16999,
+    price: 149,
+    originalPrice: 199,
     gradient: "from-amber-600 via-yellow-700 to-slate-900",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&h=560&q=80",
+    image: "/images/cloud.jpg",
     short: "Master cloud fundamentals with our ultimate AZ-900 certification prep.",
   },
   {
@@ -76,10 +76,10 @@ export const courses: Course[] = [
     lessons: 137,
     duration: "40h",
     difficulty: "Beginner",
-    price: 14999,
-    originalPrice: 19999,
+    price: 179,
+    originalPrice: 249,
     gradient: "from-yellow-600 via-amber-700 to-slate-950",
-    image: "https://images.unsplash.com/photo-1544197150-b99a580b7e6c?auto=format&fit=crop&w=900&h=560&q=80",
+    image: "/images/network.jpg",
     short: "Complete AWS Certified Cloud Practitioner certification training.",
   },
   {
@@ -94,10 +94,10 @@ export const courses: Course[] = [
     lessons: 74,
     duration: "36h",
     difficulty: "Intermediate",
-    price: 18999,
-    originalPrice: 24999,
+    price: 229,
+    originalPrice: 299,
     gradient: "from-stone-600 via-amber-800 to-slate-950",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&h=560&q=80",
+    image: "/images/servers.jpg",
     short: "Master Azure administration with our AZ-104 certification training.",
   },
   {
@@ -112,10 +112,10 @@ export const courses: Course[] = [
     lessons: 139,
     duration: "52h",
     difficulty: "Advanced",
-    price: 29999,
-    originalPrice: 39999,
+    price: 369,
+    originalPrice: 499,
     gradient: "from-stone-800 via-amber-900 to-slate-950",
-    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&h=560&q=80",
+    image: "/images/cyber.jpg",
     short: "Master information security management with our CISM prep course.",
   },
   {
@@ -130,10 +130,10 @@ export const courses: Course[] = [
     lessons: 129,
     duration: "44h",
     difficulty: "Intermediate",
-    price: 24999,
-    originalPrice: 34999,
+    price: 299,
+    originalPrice: 399,
     gradient: "from-emerald-800 via-teal-900 to-slate-950",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&h=560&q=80",
+    image: "/images/team.jpg",
     short: "Master project management with our ultimate PMI PMP training.",
   },
   {
@@ -148,10 +148,10 @@ export const courses: Course[] = [
     lessons: 130,
     duration: "48h",
     difficulty: "Advanced",
-    price: 22999,
-    originalPrice: 32999,
+    price: 279,
+    originalPrice: 379,
     gradient: "from-slate-800 via-stone-900 to-slate-950",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&h=560&q=80",
+    image: "/images/learning.jpg",
     short: "Master IT auditing with our ultimate CISA certification training.",
   },
   {
@@ -166,9 +166,9 @@ export const courses: Course[] = [
     lessons: 168,
     duration: "56h",
     difficulty: "Intermediate",
-    price: 12999,
+    price: 149,
     gradient: "from-amber-700 via-yellow-800 to-stone-900",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&h=560&q=80",
+    image: "/images/analytics.jpg",
     short: "Master Power BI with our PL-300 certification training.",
   },
 ];
@@ -190,7 +190,7 @@ export const categories: Category[] = [
     icon: "Briefcase",
     count: 5,
     gradient: "from-amber-500 to-yellow-600",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&h=400&q=80",
+    image: "/images/business.jpg",
     children: [
       { name: "PMP", slug: "pmp" },
       { name: "PMI ACP", slug: "pmi-acp" },
@@ -202,7 +202,7 @@ export const categories: Category[] = [
     icon: "Cloud",
     count: 9,
     gradient: "from-yellow-500 to-amber-600",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&h=400&q=80",
+    image: "/images/cloud.jpg",
     children: [
       { name: "AZ-900", slug: "az-900" },
       { name: "AZ-104", slug: "az-104" },
@@ -216,7 +216,7 @@ export const categories: Category[] = [
     icon: "ShieldCheck",
     count: 4,
     gradient: "from-rose-500 to-red-600",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&h=400&q=80",
+    image: "/images/security.jpg",
     children: [
       { name: "CEH", slug: "ceh" },
       { name: "CISA", slug: "cisa" },
@@ -230,7 +230,7 @@ export const categories: Category[] = [
     icon: "BarChart3",
     count: 4,
     gradient: "from-amber-500 to-orange-600",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&h=400&q=80",
+    image: "/images/charts.jpg",
     children: [
       { name: "Power BI", slug: "power-bi" },
       { name: "Tableau", slug: "tableau" },
@@ -242,7 +242,7 @@ export const categories: Category[] = [
     icon: "Infinity",
     count: 3,
     gradient: "from-emerald-500 to-teal-600",
-    image: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=600&h=400&q=80",
+    image: "/images/devops.jpg",
   },
   {
     slug: "it-networking",
@@ -250,7 +250,7 @@ export const categories: Category[] = [
     icon: "Network",
     count: 1,
     gradient: "from-stone-500 to-amber-600",
-    image: "https://images.unsplash.com/photo-1544197150-b99a580b7e6c?auto=format&fit=crop&w=600&h=400&q=80",
+    image: "/images/network.jpg",
   },
   {
     slug: "it-service-management",
@@ -258,7 +258,7 @@ export const categories: Category[] = [
     icon: "Settings2",
     count: 7,
     gradient: "from-stone-500 to-yellow-600",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&h=400&q=80",
+    image: "/images/tech.jpg",
   },
   {
     slug: "quality-management",
@@ -266,7 +266,7 @@ export const categories: Category[] = [
     icon: "BadgeCheck",
     count: 1,
     gradient: "from-amber-400 to-yellow-500",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&h=400&q=80",
+    image: "/images/office.jpg",
   },
   {
     slug: "agile-management",
@@ -274,7 +274,7 @@ export const categories: Category[] = [
     icon: "Zap",
     count: 3,
     gradient: "from-yellow-500 to-amber-600",
-    image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&h=400&q=80",
+    image: "/images/kanban.jpg",
   },
 ];
 
@@ -318,7 +318,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jul 12, 2026",
     readTime: "8 min",
     gradient: "from-amber-700 to-yellow-900",
-    image: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&h=700&q=80",
+    image: "/images/blog-laptop.jpg",
   },
   {
     slug: "2025-roadmap-pmp-cissp",
@@ -330,7 +330,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jul 05, 2026",
     readTime: "12 min",
     gradient: "from-slate-800 to-stone-950",
-    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&h=700&q=80",
+    image: "/images/blog-career.jpg",
   },
   {
     slug: "triple-threat-it-leader",
@@ -342,7 +342,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jun 28, 2026",
     readTime: "10 min",
     gradient: "from-emerald-800 to-slate-900",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=700&q=80",
+    image: "/images/about.jpg",
   },
   {
     slug: "aws-vs-azure-2026",
@@ -354,7 +354,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jun 18, 2026",
     readTime: "9 min",
     gradient: "from-sky-800 to-slate-900",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&h=700&q=80",
+    image: "/images/cloud.jpg",
   },
   {
     slug: "study-plan-security-plus",
@@ -366,7 +366,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jun 10, 2026",
     readTime: "11 min",
     gradient: "from-rose-800 to-slate-950",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&h=700&q=80",
+    image: "/images/security.jpg",
   },
   {
     slug: "power-bi-career-switch",
@@ -378,7 +378,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 30, 2026",
     readTime: "7 min",
     gradient: "from-amber-800 to-stone-900",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&h=700&q=80",
+    image: "/images/analytics.jpg",
   },
 ];
 
@@ -399,7 +399,7 @@ export const testimonials: Testimonial[] = [
     company: "Accenture",
     stars: 5,
     initials: "AP",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80",
+    avatar: "/images/avatar-1.jpg",
     quote:
       "Thanks to the PMP training from TotallyLearns, I not only cracked the exam but built a repeatable playbook for my team.",
   },
@@ -409,7 +409,7 @@ export const testimonials: Testimonial[] = [
     company: "Deloitte",
     stars: 5,
     initials: "SK",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=80",
+    avatar: "/images/avatar-2.jpg",
     quote:
       "The AWS course helped me pass the exam and land a role in three weeks. The material is dense but incredibly well-paced.",
   },
@@ -419,7 +419,7 @@ export const testimonials: Testimonial[] = [
     company: "IBM",
     stars: 5,
     initials: "JR",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&h=200&q=80",
+    avatar: "/images/avatar-3.jpg",
     quote:
       "I've taken certification prep everywhere. TotallyLearns is genuinely the only one that felt like a premium product.",
   },
@@ -429,7 +429,7 @@ export const testimonials: Testimonial[] = [
     company: "TCS",
     stars: 5,
     initials: "MI",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80",
+    avatar: "/images/avatar-4.jpg",
     quote: "The Power BI track was the clearest I've ever seen. I recommend it to every analyst on my team.",
   },
   {
@@ -438,7 +438,7 @@ export const testimonials: Testimonial[] = [
     company: "Zalando",
     stars: 5,
     initials: "DW",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=80",
+    avatar: "/images/avatar-5.jpg",
     quote: "Their CISM course finally made governance click for me. Structured, modern, and refreshingly no-fluff.",
   },
   {
@@ -447,7 +447,7 @@ export const testimonials: Testimonial[] = [
     company: "MTN",
     stars: 5,
     initials: "NO",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&h=200&q=80",
+    avatar: "/images/avatar-6.jpg",
     quote: "Rolled TotallyLearns out to 40 engineers. Completion rates jumped 3x compared to our previous vendor.",
   },
 ];

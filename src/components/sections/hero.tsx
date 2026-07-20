@@ -105,12 +105,13 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="relative aspect-square max-w-xl w-full mx-auto"
         >
-          <div className="absolute inset-0 overflow-hidden rounded-[2rem] border border-gold/20 shadow-gold">
+          <div className="absolute inset-0 overflow-hidden rounded-[2rem] border border-gold/20 shadow-gold bg-muted">
             <img
               src={images.hero}
               alt="Professionals collaborating in a certification training session"
               className="h-full w-full object-cover"
               loading="eager"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
           </div>

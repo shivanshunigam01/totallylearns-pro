@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Linkedin, Instagram, Facebook, Twitter, Youtube, MessageCircle, Mail, ArrowRight } from "lucide-react";
+import { Linkedin, Instagram, Facebook, Twitter, Youtube, MessageCircle, Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/lib/mock-data";
+import { siteContact } from "@/lib/site-config";
 
 export function Footer() {
   return (
@@ -33,10 +34,28 @@ export function Footer() {
 
       <div className="container-page pb-12 grid gap-10 md:grid-cols-2 lg:grid-cols-5 text-white/80">
         <div className="lg:col-span-2">
-          <Logo size={72} />
+          <Logo size={110} />
           <p className="mt-4 max-w-sm text-sm text-white/60">
             Premium certification training for professionals. PMP, AWS, Azure, Cyber Security and more — trusted by teams in 25+ countries.
           </p>
+          <ul className="mt-5 space-y-2 text-sm text-white/70">
+            <li>
+              <a href={siteContact.phoneHref} className="inline-flex items-center gap-2 hover:text-gold transition">
+                <Phone className="h-4 w-4 shrink-0" />
+                {siteContact.phone}
+              </a>
+            </li>
+            <li>
+              <a href={siteContact.emailHref} className="inline-flex items-center gap-2 hover:text-gold transition">
+                <Mail className="h-4 w-4 shrink-0" />
+                {siteContact.email}
+              </a>
+            </li>
+            <li className="inline-flex items-start gap-2">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{siteContact.address}</span>
+            </li>
+          </ul>
           <div className="mt-6 flex gap-2">
             {[Linkedin, Instagram, Facebook, Twitter, Youtube, MessageCircle].map((I, i) => (
               <a key={i} href="#" aria-label="social" className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 hover:bg-gold hover:text-gold-foreground hover:border-gold transition">

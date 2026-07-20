@@ -6,6 +6,7 @@ import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { AnnouncementBar } from "./announcement-bar";
 import { categories } from "@/lib/mock-data";
+import { siteContact } from "@/lib/site-config";
 
 const iconMap = { Briefcase, Cloud, ShieldCheck, BarChart3, Infinity: InfinityIcon, Network, Settings2, BadgeCheck, Zap } as const;
 
@@ -40,8 +41,8 @@ export function Header() {
             : "bg-background/60 backdrop-blur-md border-b border-transparent"
         }`}
       >
-        <div className="container-page flex h-20 items-center gap-3 lg:gap-6">
-          <Logo size={64} />
+        <div className="container-page flex h-24 items-center gap-3 lg:gap-6">
+          <Logo size={96} />
 
           {/* Categories dropdown */}
           <div
@@ -120,10 +121,14 @@ export function Header() {
 
           <div className="ml-auto flex items-center gap-2">
             <Button asChild variant="outline" className="hidden sm:inline-flex rounded-full border-gold/40 text-foreground hover:bg-gold hover:text-gold-foreground">
-              <Link to="/courses"><CreditCard className="mr-1.5 h-4 w-4" /> Pay</Link>
+              <a href={siteContact.paymentUrl} target="_blank" rel="noopener noreferrer">
+                <CreditCard className="mr-1.5 h-4 w-4" /> Pay
+              </a>
             </Button>
             <Button asChild className="rounded-full bg-gradient-to-r from-gold to-[oklch(0.68_0.14_75)] text-gold-foreground hover:opacity-95 shadow-gold font-semibold">
-              <Link to="/courses"><Sparkles className="mr-1.5 h-4 w-4" /> Enroll now</Link>
+              <a href={siteContact.paymentUrl} target="_blank" rel="noopener noreferrer">
+                <Sparkles className="mr-1.5 h-4 w-4" /> Enroll now
+              </a>
             </Button>
             <button
               aria-label="Open menu"
@@ -151,7 +156,7 @@ export function Header() {
               className="fixed right-0 top-0 z-[70] h-dvh w-[86%] max-w-sm bg-background border-l border-border p-6 overflow-y-auto xl:hidden"
             >
               <div className="flex items-center justify-between gap-3">
-                <Logo size={52} />
+                <Logo size={72} />
                 <button aria-label="Close menu" onClick={() => setMobileOpen(false)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border">
                   <X className="h-5 w-5" />
                 </button>
@@ -178,8 +183,16 @@ export function Header() {
                 </div>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-2">
-                <Button asChild variant="outline" className="rounded-full border-gold/40 text-foreground"><Link to="/courses">Pay</Link></Button>
-                <Button asChild className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 font-semibold"><Link to="/courses">Enroll</Link></Button>
+                <Button asChild variant="outline" className="rounded-full border-gold/40 text-foreground">
+                  <a href={siteContact.paymentUrl} target="_blank" rel="noopener noreferrer">
+                    Pay
+                  </a>
+                </Button>
+                <Button asChild className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 font-semibold">
+                  <a href={siteContact.paymentUrl} target="_blank" rel="noopener noreferrer">
+                    Enroll
+                  </a>
+                </Button>
               </div>
             </motion.aside>
           </>

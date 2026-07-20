@@ -4,6 +4,7 @@ import { SiteLayout } from "@/components/layout/site-layout";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faqs, images } from "@/lib/mock-data";
+import { siteContact } from "@/lib/site-config";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -35,8 +36,8 @@ function ContactPage() {
               <Field label="Last name" placeholder="Lovelace" />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Work email" type="email" placeholder="ada@company.com" />
-              <Field label="Phone" placeholder="+1 555 000 000" />
+              <Field label="Work email" type="email" placeholder={siteContact.email} />
+              <Field label="Phone" placeholder={siteContact.phone} />
             </div>
             <div>
               <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Interest</label>
@@ -56,16 +57,20 @@ function ContactPage() {
 
           <div className="space-y-4">
             {[
-              { Icon: Mail, t: "Email", v: "hello@totallylearns.com" },
-              { Icon: Phone, t: "Phone", v: "+1 (415) 555-0197" },
-              { Icon: MessageCircle, t: "Live chat", v: "24/7 across all timezones" },
-              { Icon: MapPin, t: "Head office", v: "San Francisco · Bengaluru · London" },
+              { Icon: Mail, t: "Email", v: siteContact.email, href: siteContact.emailHref },
+              { Icon: Phone, t: "Phone", v: siteContact.phone, href: siteContact.phoneHref },
+              { Icon: MessageCircle, t: "WhatsApp / chat", v: siteContact.phone, href: siteContact.phoneHref },
+              { Icon: MapPin, t: "Company address", v: siteContact.address, href: undefined },
             ].map((i) => (
               <div key={i.t} className="rounded-2xl border border-border bg-card p-6 shadow-soft flex items-center gap-4">
                 <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-gold to-[oklch(0.65_0.14_75)] text-gold-foreground"><i.Icon className="h-5 w-5" /></div>
                 <div>
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">{i.t}</div>
-                  <div className="font-semibold">{i.v}</div>
+                  {i.href ? (
+                    <a href={i.href} className="font-semibold hover:text-gold transition">{i.v}</a>
+                  ) : (
+                    <div className="font-semibold">{i.v}</div>
+                  )}
                 </div>
               </div>
             ))}

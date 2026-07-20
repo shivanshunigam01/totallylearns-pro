@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BadgeCheck, Search, ShieldCheck, X } from "lucide-react";
 import { SiteLayout } from "@/components/layout/site-layout";
 import { Button } from "@/components/ui/button";
+import { siteContact } from "@/lib/site-config";
 
 export const Route = createFileRoute("/verification")({
   component: VerificationPage,
@@ -78,7 +79,13 @@ function VerificationPage() {
                     <div className="grid h-12 w-12 place-items-center rounded-2xl bg-rose-600 text-white"><X className="h-6 w-6" /></div>
                     <div>
                       <div className="font-display text-xl font-bold text-rose-800 dark:text-rose-300">We couldn't find this certificate</div>
-                      <p className="mt-1 text-sm text-rose-700/80 dark:text-rose-300/80">Double-check the ID or contact support@totallylearns.com.</p>
+                      <p className="mt-1 text-sm text-rose-700/80 dark:text-rose-300/80">
+                        Double-check the ID or contact{" "}
+                        <a href={siteContact.emailHref} className="font-medium underline underline-offset-2 hover:text-gold">
+                          {siteContact.email}
+                        </a>
+                        .
+                      </p>
                     </div>
                   </div>
                 )}

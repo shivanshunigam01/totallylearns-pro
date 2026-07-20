@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { images } from "@/lib/mock-data";
 import { formatCurrency } from "@/lib/utils";
 
-const VOUCHER_PRICE = 107999;
-const VOUCHER_ORIGINAL = 182999;
+const VOUCHER_PRICE = 1299;
+const VOUCHER_ORIGINAL = 2199;
 
 export function VoucherBanner() {
   return (
