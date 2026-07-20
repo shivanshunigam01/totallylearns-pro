@@ -1,0 +1,104 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import { SiteLayout } from "@/components/layout/site-layout";
+import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { faqs } from "@/lib/mock-data";
+
+export const Route = createFileRoute("/contact")({
+  component: ContactPage,
+  head: () => ({
+    meta: [
+      { title: "Contact — TotallyLearns" },
+      { name: "description", content: "Talk to the TotallyLearns team about individual training, corporate programs and enterprise onboarding." },
+      { property: "og:title", content: "Contact TotallyLearns" },
+      { property: "og:description", content: "Get in touch with our sales and support team." },
+    ],
+  }),
+});
+
+function ContactPage() {
+  return (
+    <SiteLayout>
+      <section className="bg-hero-mesh py-16 sm:py-24">
+        <div className="container-page">
+          <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight max-w-3xl">Let's talk about your <span className="text-gradient-brand">next certification</span>.</h1>
+          <p className="mt-4 text-lg text-muted-foreground max-w-2xl">Individual learners, corporate teams and partners — our team responds within 4 business hours.</p>
+        </div>
+      </section>
+
+      <section className="py-16">
+        <div className="container-page grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <form onSubmit={(e) => e.preventDefault()} className="rounded-3xl border border-border bg-card p-8 shadow-soft space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="First name" placeholder="Ada" />
+              <Field label="Last name" placeholder="Lovelace" />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Work email" type="email" placeholder="ada@company.com" />
+              <Field label="Phone" placeholder="+1 555 000 000" />
+            </div>
+            <div>
+              <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Interest</label>
+              <select className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm">
+                <option>Individual certification</option>
+                <option>Corporate / team training</option>
+                <option>Partner / affiliate</option>
+                <option>General inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Message</label>
+              <textarea rows={5} className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" placeholder="Tell us about your goals…" />
+            </div>
+            <Button size="lg" className="rounded-full bg-navy hover:bg-navy/90">Send message</Button>
+          </form>
+
+          <div className="space-y-4">
+            {[
+              { Icon: Mail, t: "Email", v: "hello@totallylearns.com" },
+              { Icon: Phone, t: "Phone", v: "+1 (415) 555-0197" },
+              { Icon: MessageCircle, t: "Live chat", v: "24/7 across all timezones" },
+              { Icon: MapPin, t: "Head office", v: "San Francisco · Bengaluru · London" },
+            ].map((i) => (
+              <div key={i.t} className="rounded-2xl border border-border bg-card p-6 shadow-soft flex items-center gap-4">
+                <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-navy to-[oklch(0.4_0.22_275)] text-white"><i.Icon className="h-5 w-5" /></div>
+                <div>
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground">{i.t}</div>
+                  <div className="font-semibold">{i.v}</div>
+                </div>
+              </div>
+            ))}
+            <div className="rounded-2xl overflow-hidden border border-border shadow-soft aspect-[4/3] bg-gradient-to-br from-navy/10 via-orange/10 to-gold/10 grid place-items-center text-muted-foreground">
+              <MapPin className="h-8 w-8" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-muted/30">
+        <div className="container-page max-w-3xl">
+          <div className="text-xs font-bold uppercase tracking-[0.24em] text-orange text-center">Support</div>
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-center">Frequently asked questions</h2>
+          <Accordion type="single" collapsible className="mt-10">
+            {faqs.map((f, i) => (
+              <AccordionItem key={i} value={`i${i}`} className="rounded-xl border border-border bg-card px-5 mb-3 shadow-soft">
+                <AccordionTrigger className="text-left font-semibold">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}
+
+function Field({ label, ...rest }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <div>
+      <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{label}</label>
+      <input {...rest} className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-navy/40 focus:ring-2 focus:ring-navy/15" />
+    </div>
+  );
+}
