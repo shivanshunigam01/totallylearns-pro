@@ -39,7 +39,7 @@ function CoursesPage() {
     <SiteLayout>
       <section className="border-b border-border bg-muted/30">
         <div className="container-page py-6 flex items-center gap-2 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-navy">Home</Link>
+          <Link to="/" className="hover:text-[oklch(0.55_0.12_85)]">Home</Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <span className="text-foreground font-medium">All Courses</span>
         </div>
@@ -54,8 +54,8 @@ function CoursesPage() {
             </div>
             <div className="flex items-center gap-2">
               <div className="hidden sm:flex rounded-full border border-border bg-card p-1">
-                <button onClick={() => setView("grid")} aria-label="Grid view" className={`grid h-8 w-8 place-items-center rounded-full ${view === "grid" ? "bg-navy text-primary-foreground" : "text-muted-foreground"}`}><LayoutGrid className="h-4 w-4" /></button>
-                <button onClick={() => setView("list")} aria-label="List view" className={`grid h-8 w-8 place-items-center rounded-full ${view === "list" ? "bg-navy text-primary-foreground" : "text-muted-foreground"}`}><List className="h-4 w-4" /></button>
+                <button onClick={() => setView("grid")} aria-label="Grid view" className={`grid h-8 w-8 place-items-center rounded-full ${view === "grid" ? "bg-gold text-gold-foreground" : "text-muted-foreground"}`}><LayoutGrid className="h-4 w-4" /></button>
+                <button onClick={() => setView("list")} aria-label="List view" className={`grid h-8 w-8 place-items-center rounded-full ${view === "list" ? "bg-gold text-gold-foreground" : "text-muted-foreground"}`}><List className="h-4 w-4" /></button>
               </div>
               <Button variant="outline" className="rounded-full"><SlidersHorizontal className="mr-1.5 h-4 w-4" /> Sort: Newest</Button>
             </div>
@@ -79,7 +79,7 @@ function CoursesPage() {
               <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-display font-bold">Categories</h3>
-                  <button onClick={() => setSelected([])} className="text-xs text-orange hover:underline">Reset</button>
+                  <button onClick={() => setSelected([])} className="text-xs text-[oklch(0.55_0.12_85)] hover:underline">Reset</button>
                 </div>
                 <div className="space-y-3">
                   {categories.map((c) => (
@@ -101,7 +101,7 @@ function CoursesPage() {
                     </label>
                   ))}
                 </div>
-                <Button className="w-full rounded-full mt-5 bg-navy hover:bg-navy/90">Apply filters</Button>
+                <Button className="w-full rounded-full mt-5 bg-gold text-gold-foreground hover:bg-gold/90 font-semibold">Apply filters</Button>
               </div>
             </aside>
 

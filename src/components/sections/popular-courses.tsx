@@ -13,7 +13,7 @@ export function PopularCourses() {
           title="Popular"
           accent="Courses"
           right={
-            <Button asChild variant="ghost" className="text-orange hover:bg-orange/10">
+            <Button asChild variant="ghost" className="text-[oklch(0.55_0.12_85)] hover:bg-gold/10">
               <Link to="/courses">See more <ArrowRight className="ml-1 h-4 w-4" /></Link>
             </Button>
           }

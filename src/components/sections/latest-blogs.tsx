@@ -14,13 +14,13 @@ export function LatestBlogs() {
           title="Latest"
           accent="News"
           right={
-            <Button asChild variant="ghost" className="text-orange hover:bg-orange/10">
+            <Button asChild variant="ghost" className="text-[oklch(0.55_0.12_85)] hover:bg-gold/10">
               <Link to="/blog">See more <ArrowRight className="ml-1 h-4 w-4" /></Link>
             </Button>
           }
         />
         <div className="grid gap-6 md:grid-cols-3">
-          {blogPosts.map((p, i) => (
+          {blogPosts.slice(0, 3).map((p, i) => (
             <motion.article
               key={p.slug}
               initial={{ opacity: 0, y: 20 }}
@@ -30,19 +30,20 @@ export function LatestBlogs() {
               className="group overflow-hidden rounded-2xl border border-border bg-card shadow-soft hover:shadow-glow hover:-translate-y-1 transition-all"
             >
               <Link to="/blog" className="block">
-                <div className={`relative aspect-[16/10] bg-gradient-to-br ${p.gradient} overflow-hidden`}>
-                  <div className="absolute inset-0 opacity-[0.15] bg-[radial-gradient(circle_at_20%_20%,rgba(212,175,55,0.5),transparent_50%)]" />
-                  <div className="absolute inset-4 grid grid-cols-3 gap-2 opacity-60">
-                    {Array.from({ length: 9 }).map((_, k) => (
-                      <div key={k} className="rounded bg-white/10 border border-white/10" />
-                    ))}
-                  </div>
+                <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                   <div className="absolute top-3 left-3">
-                    <span className="rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-navy">{p.category}</span>
+                    <span className="rounded-full bg-card/90 backdrop-blur px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground">{p.category}</span>
                   </div>
                 </div>
                 <div className="p-6">
-                  <h3 className="font-display text-lg font-bold text-foreground group-hover:text-navy transition line-clamp-2 leading-tight">
+                  <h3 className="font-display text-lg font-bold text-foreground group-hover:text-[oklch(0.55_0.12_85)] transition line-clamp-2 leading-tight">
                     {p.title}
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{p.excerpt}</p>

@@ -26,15 +26,18 @@ export function Categories() {
                   to="/courses"
                   className="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
                 >
-                  <div className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${c.gradient} text-white shadow-soft`}>
-                    <Icon className="h-6 w-6" />
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl shadow-soft">
+                    <img src={c.image} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+                    <div className={`absolute inset-0 bg-gradient-to-br ${c.gradient} opacity-55 mix-blend-multiply`} />
+                    <div className="absolute inset-0 grid place-items-center text-white">
+                      <Icon className="h-6 w-6 drop-shadow" />
+                    </div>
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="font-display font-bold text-lg text-foreground truncate">{c.name}</div>
                     <div className="text-xs text-muted-foreground">{c.count} Courses · Instructor-led</div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 transition group-hover:translate-x-1 group-hover:text-navy" />
-                  <div className={`absolute inset-x-0 -bottom-24 h-24 bg-gradient-to-t ${c.gradient} opacity-0 group-hover:opacity-10 transition`} />
+                  <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 transition group-hover:translate-x-1 group-hover:text-[oklch(0.55_0.12_85)]" />
                 </Link>
               </motion.div>
             );

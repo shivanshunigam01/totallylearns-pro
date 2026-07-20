@@ -36,12 +36,12 @@ export function Header() {
       <div
         className={`transition-all duration-300 ${
           scrolled
-            ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-[0_4px_24px_-8px_rgba(1,0,128,0.12)]"
+            ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-[0_4px_24px_-8px_rgba(212,175,55,0.18)]"
             : "bg-background/60 backdrop-blur-md border-b border-transparent"
         }`}
       >
-        <div className="container-page flex h-16 items-center gap-3 lg:gap-6">
-          <Logo />
+        <div className="container-page flex h-20 items-center gap-3 lg:gap-6">
+          <Logo size={64} />
 
           {/* Categories dropdown */}
           <div
@@ -49,7 +49,7 @@ export function Header() {
             onMouseEnter={() => setMegaOpen(true)}
             onMouseLeave={() => setMegaOpen(false)}
           >
-            <button className="flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm font-medium hover:border-navy/40 hover:text-navy transition">
+            <button className="flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm font-medium hover:border-gold/50 hover:text-foreground transition">
               Categories <ChevronDown className="h-3.5 w-3.5" />
             </button>
             <AnimatePresence>
@@ -68,13 +68,17 @@ export function Header() {
                         <Link
                           key={c.slug}
                           to="/courses"
-                          className="group flex items-start gap-3 rounded-xl p-3 hover:bg-navy/5 transition"
+                          className="group flex items-start gap-3 rounded-xl p-3 hover:bg-gold/10 transition"
                         >
-                          <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br ${c.gradient} text-white shadow-soft`}>
-                            <Icon className="h-4 w-4" />
+                          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg shadow-soft">
+                            <img src={c.image} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+                            <div className={`absolute inset-0 bg-gradient-to-br ${c.gradient} opacity-50 mix-blend-multiply`} />
+                            <div className="absolute inset-0 grid place-items-center text-white">
+                              <Icon className="h-4 w-4 drop-shadow" />
+                            </div>
                           </div>
                           <div className="min-w-0">
-                            <div className="text-sm font-semibold text-foreground group-hover:text-navy transition truncate">{c.name}</div>
+                            <div className="text-sm font-semibold text-foreground group-hover:text-[oklch(0.55_0.12_85)] transition truncate">{c.name}</div>
                             <div className="text-[11px] text-muted-foreground">{c.count} courses</div>
                           </div>
                         </Link>
@@ -93,7 +97,7 @@ export function Header() {
               <input
                 type="search"
                 placeholder="Search courses, certifications…"
-                className="w-full rounded-full border border-border bg-card/60 pl-10 pr-14 py-2 text-sm outline-none focus:border-navy/40 focus:ring-2 focus:ring-navy/15 transition"
+                className="w-full rounded-full border border-border bg-card/60 pl-10 pr-14 py-2 text-sm outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20 transition"
               />
               <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 hidden lg:inline-flex h-5 items-center rounded border border-border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground">⌘K</kbd>
             </div>
@@ -105,9 +109,9 @@ export function Header() {
               <Link
                 key={l.to}
                 to={l.to}
-                activeProps={{ className: "text-navy" }}
+                activeProps={{ className: "text-[oklch(0.55_0.12_85)]" }}
                 inactiveProps={{ className: "text-foreground/75" }}
-                className="rounded-full px-3 py-2 text-sm font-medium hover:text-navy transition"
+                className="rounded-full px-3 py-2 text-sm font-medium hover:text-[oklch(0.55_0.12_85)] transition"
               >
                 {l.label}
               </Link>
@@ -115,11 +119,11 @@ export function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            <Button asChild variant="outline" className="hidden sm:inline-flex rounded-full border-navy/25 text-navy hover:bg-navy hover:text-primary-foreground">
+            <Button asChild variant="outline" className="hidden sm:inline-flex rounded-full border-gold/40 text-foreground hover:bg-gold hover:text-gold-foreground">
               <Link to="/courses"><CreditCard className="mr-1.5 h-4 w-4" /> Pay</Link>
             </Button>
-            <Button asChild className="rounded-full bg-gradient-to-r from-navy to-[oklch(0.4_0.22_275)] hover:opacity-95 shadow-glow">
-              <Link to="/courses"><Sparkles className="mr-1.5 h-4 w-4 text-gold" /> Enroll now</Link>
+            <Button asChild className="rounded-full bg-gradient-to-r from-gold to-[oklch(0.68_0.14_75)] text-gold-foreground hover:opacity-95 shadow-gold font-semibold">
+              <Link to="/courses"><Sparkles className="mr-1.5 h-4 w-4" /> Enroll now</Link>
             </Button>
             <button
               aria-label="Open menu"
@@ -139,16 +143,16 @@ export function Header() {
             <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-[60] bg-navy/40 backdrop-blur-sm xl:hidden"
+              className="fixed inset-0 z-[60] bg-foreground/40 backdrop-blur-sm xl:hidden"
             />
             <motion.aside
               initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 26, stiffness: 220 }}
               className="fixed right-0 top-0 z-[70] h-dvh w-[86%] max-w-sm bg-background border-l border-border p-6 overflow-y-auto xl:hidden"
             >
-              <div className="flex items-center justify-between">
-                <Logo />
-                <button aria-label="Close menu" onClick={() => setMobileOpen(false)} className="grid h-10 w-10 place-items-center rounded-full border border-border">
+              <div className="flex items-center justify-between gap-3">
+                <Logo size={52} />
+                <button aria-label="Close menu" onClick={() => setMobileOpen(false)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border">
                   <X className="h-5 w-5" />
                 </button>
               </div>
@@ -174,8 +178,8 @@ export function Header() {
                 </div>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-2">
-                <Button asChild variant="outline" className="rounded-full"><Link to="/courses">Pay</Link></Button>
-                <Button asChild className="rounded-full bg-navy"><Link to="/courses">Enroll</Link></Button>
+                <Button asChild variant="outline" className="rounded-full border-gold/40 text-foreground"><Link to="/courses">Pay</Link></Button>
+                <Button asChild className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 font-semibold"><Link to="/courses">Enroll</Link></Button>
               </div>
             </motion.aside>
           </>

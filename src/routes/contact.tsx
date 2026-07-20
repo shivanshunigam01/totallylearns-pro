@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { SiteLayout } from "@/components/layout/site-layout";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { faqs } from "@/lib/mock-data";
+import { faqs, images } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -51,7 +51,7 @@ function ContactPage() {
               <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Message</label>
               <textarea rows={5} className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" placeholder="Tell us about your goals…" />
             </div>
-            <Button size="lg" className="rounded-full bg-navy hover:bg-navy/90">Send message</Button>
+            <Button size="lg" className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 font-semibold">Send message</Button>
           </form>
 
           <div className="space-y-4">
@@ -62,15 +62,20 @@ function ContactPage() {
               { Icon: MapPin, t: "Head office", v: "San Francisco · Bengaluru · London" },
             ].map((i) => (
               <div key={i.t} className="rounded-2xl border border-border bg-card p-6 shadow-soft flex items-center gap-4">
-                <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-navy to-[oklch(0.4_0.22_275)] text-white"><i.Icon className="h-5 w-5" /></div>
+                <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-gold to-[oklch(0.65_0.14_75)] text-gold-foreground"><i.Icon className="h-5 w-5" /></div>
                 <div>
                   <div className="text-xs uppercase tracking-widest text-muted-foreground">{i.t}</div>
                   <div className="font-semibold">{i.v}</div>
                 </div>
               </div>
             ))}
-            <div className="rounded-2xl overflow-hidden border border-border shadow-soft aspect-[4/3] bg-gradient-to-br from-navy/10 via-orange/10 to-gold/10 grid place-items-center text-muted-foreground">
-              <MapPin className="h-8 w-8" />
+            <div className="rounded-2xl overflow-hidden border border-border shadow-soft aspect-[4/3] relative bg-muted">
+              <img
+                src={images.contact}
+                alt="Modern office workspace"
+                className="absolute inset-0 h-full w-full object-cover"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
@@ -78,7 +83,7 @@ function ContactPage() {
 
       <section className="py-16 bg-muted/30">
         <div className="container-page max-w-3xl">
-          <div className="text-xs font-bold uppercase tracking-[0.24em] text-orange text-center">Support</div>
+          <div className="text-xs font-bold uppercase tracking-[0.24em] text-[oklch(0.55_0.12_85)] text-center">Support</div>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-center">Frequently asked questions</h2>
           <Accordion type="single" collapsible className="mt-10">
             {faqs.map((f, i) => (
@@ -98,7 +103,7 @@ function Field({ label, ...rest }: { label: string } & React.InputHTMLAttributes
   return (
     <div>
       <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{label}</label>
-      <input {...rest} className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-navy/40 focus:ring-2 focus:ring-navy/15" />
+      <input {...rest} className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20" />
     </div>
   );
 }

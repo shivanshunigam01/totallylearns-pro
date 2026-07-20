@@ -7,8 +7,8 @@ import { categories } from "@/lib/mock-data";
 export function Footer() {
   return (
     <footer className="relative mt-24 overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[oklch(0.16_0.05_268)] via-[oklch(0.12_0.04_265)] to-[oklch(0.1_0.03_260)]" />
-      <div className="absolute inset-0 -z-10 opacity-[0.08] bg-[radial-gradient(circle_at_20%_10%,#D4AF37,transparent_40%),radial-gradient(circle_at_80%_100%,#F55C21,transparent_40%)]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[oklch(0.16_0.02_80)] via-[oklch(0.12_0.015_80)] to-[oklch(0.1_0.01_80)]" />
+      <div className="absolute inset-0 -z-10 opacity-[0.12] bg-[radial-gradient(circle_at_20%_10%,#D4AF37,transparent_40%),radial-gradient(circle_at_80%_100%,#C5A059,transparent_40%)]" />
 
       {/* Newsletter */}
       <div className="container-page pt-16 pb-12">
@@ -33,7 +33,7 @@ export function Footer() {
 
       <div className="container-page pb-12 grid gap-10 md:grid-cols-2 lg:grid-cols-5 text-white/80">
         <div className="lg:col-span-2">
-          <div className="[&_span]:!text-white [&_.text-gold]:!text-gold"><Logo /></div>
+          <Logo size={72} />
           <p className="mt-4 max-w-sm text-sm text-white/60">
             Premium certification training for professionals. PMP, AWS, Azure, Cyber Security and more — trusted by teams in 25+ countries.
           </p>
@@ -67,9 +67,9 @@ export function Footer() {
         <div className="container-page py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
           <p>© {new Date().getFullYear()} TotallyLearns. All Rights Reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link to="/about" className="hover:text-gold">Privacy Policy</Link>
-            <Link to="/about" className="hover:text-gold">Refund Policy</Link>
-            <Link to="/about" className="hover:text-gold">Terms & Conditions</Link>
+            <Link to="/about" className="cursor-pointer hover:text-gold transition">Privacy Policy</Link>
+            <Link to="/about" className="cursor-pointer hover:text-gold transition">Refund Policy</Link>
+            <Link to="/about" className="cursor-pointer hover:text-gold transition">Terms & Conditions</Link>
           </div>
         </div>
       </div>
@@ -87,7 +87,7 @@ function FooterCol({ title, items }: { title: string; items: { label: string; to
       <ul className="space-y-2 text-sm">
         {items.map((i) => (
           <li key={i.label}>
-            <Link to={i.to} className="text-white/60 hover:text-gold transition">{i.label}</Link>
+            <Link to={i.to} className="cursor-pointer text-white/60 hover:text-gold transition">{i.label}</Link>
           </li>
         ))}
       </ul>

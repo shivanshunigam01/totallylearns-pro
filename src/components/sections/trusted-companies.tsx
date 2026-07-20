@@ -14,7 +14,7 @@ export function TrustedCompanies() {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-20 z-10 bg-gradient-to-l from-background to-transparent" />
         <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] gap-14 items-center">
           {doubled.map((b, i) => (
-            <span key={i} className="font-display font-bold text-xl sm:text-2xl text-muted-foreground/60 grayscale hover:grayscale-0 hover:text-navy transition duration-500 whitespace-nowrap">
+            <span key={i} className="font-display font-bold text-xl sm:text-2xl text-muted-foreground/60 grayscale hover:grayscale-0 hover:text-[oklch(0.55_0.12_85)] transition duration-500 whitespace-nowrap">
               {b}
             </span>
           ))}

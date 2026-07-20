@@ -18,9 +18,12 @@ export function Testimonials() {
               <Quote className="h-6 w-6 text-gold" />
               <p className="mt-3 text-sm text-foreground/85 leading-relaxed">"{t.quote}"</p>
               <div className="mt-5 flex items-center gap-3">
-                <div className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-navy to-[oklch(0.4_0.22_275)] text-white font-display font-bold text-sm">
-                  {t.initials}
-                </div>
+                <img
+                  src={t.avatar}
+                  alt={t.name}
+                  className="h-11 w-11 rounded-full object-cover ring-2 ring-gold/40"
+                  loading="lazy"
+                />
                 <div className="min-w-0">
                   <div className="font-semibold text-sm truncate">{t.name}</div>
                   <div className="text-xs text-muted-foreground truncate">{t.role} · {t.company}</div>

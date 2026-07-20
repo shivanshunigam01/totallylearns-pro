@@ -4,6 +4,7 @@ import { Target, Eye, Rocket, Heart } from "lucide-react";
 import { SiteLayout } from "@/components/layout/site-layout";
 import { Statistics } from "@/components/sections/statistics";
 import { Testimonials } from "@/components/sections/testimonials";
+import { images } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
@@ -29,13 +30,29 @@ function AboutPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-hero-mesh py-20 sm:py-28">
-        <div className="container-page relative">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="font-display text-4xl sm:text-6xl font-black leading-[1.05] max-w-3xl">
-            We help professionals become <span className="text-gradient-brand">certified experts</span> — faster.
-          </motion.h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            TotallyLearns is a premium certification training platform trusted by teams in 25+ countries. We combine world-class instructors, exam-focused content and outcome guarantees.
-          </p>
+        <div className="container-page relative grid gap-10 lg:grid-cols-[1.2fr_1fr] items-center">
+          <div>
+            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="font-display text-4xl sm:text-6xl font-black leading-[1.05] max-w-3xl">
+              We help professionals become <span className="text-gradient-brand">certified experts</span> — faster.
+            </motion.h1>
+            <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+              TotallyLearns is a premium certification training platform trusted by teams in 25+ countries. We combine world-class instructors, exam-focused content and outcome guarantees.
+            </p>
+          </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border shadow-gold"
+          >
+            <img
+              src={images.about}
+              alt="Team collaborating in a modern learning workspace"
+              className="h-full w-full object-cover"
+              loading="eager"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+          </motion.div>
         </div>
       </section>
 
@@ -48,7 +65,7 @@ function AboutPage() {
           ].map((v, i) => (
             <motion.div key={v.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
               className="rounded-2xl border border-border bg-card p-8 shadow-soft">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-navy to-[oklch(0.4_0.22_275)] text-white shadow-glow">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-gold to-[oklch(0.65_0.14_75)] text-gold-foreground shadow-gold">
                 <v.Icon className="h-5 w-5" />
               </div>
               <h3 className="mt-5 font-display text-2xl font-bold">{v.title}</h3>
@@ -63,7 +80,7 @@ function AboutPage() {
       <section className="py-20">
         <div className="container-page">
           <div className="max-w-2xl">
-            <div className="text-xs font-bold uppercase tracking-[0.24em] text-orange">Journey</div>
+            <div className="text-xs font-bold uppercase tracking-[0.24em] text-[oklch(0.55_0.12_85)]">Journey</div>
             <h2 className="mt-2 font-display text-4xl font-bold">15 years, one obsession: <span className="text-gradient-brand">learner outcomes</span>.</h2>
           </div>
           <div className="mt-12 relative">
@@ -78,7 +95,7 @@ function AboutPage() {
                       <p className="mt-2 text-sm text-muted-foreground">{e.d}</p>
                     </div>
                   </div>
-                  <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 top-6 md:top-1/2 grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-gold to-[oklch(0.65_0.15_60)] text-navy shadow-gold">
+                  <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 top-6 md:top-1/2 grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-gold to-[oklch(0.65_0.15_60)] text-gold-foreground shadow-gold">
                     <Rocket className="h-4 w-4" />
                   </div>
                   <div className="hidden md:block" />

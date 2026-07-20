@@ -31,9 +31,9 @@ function VerificationPage() {
     <SiteLayout>
       <section className="bg-hero-mesh py-16 sm:py-24">
         <div className="container-page max-w-3xl">
-          <div className="text-xs font-bold uppercase tracking-[0.24em] text-orange">Trust & Authenticity</div>
+          <div className="text-xs font-bold uppercase tracking-[0.24em] text-[oklch(0.55_0.12_85)]">Trust & Authenticity</div>
           <h1 className="mt-2 font-display text-4xl sm:text-5xl font-black tracking-tight">Verify a <span className="text-gradient-brand">TotallyLearns</span> certificate.</h1>
-          <p className="mt-4 text-muted-foreground">Enter a certificate ID (starts with <code className="font-mono text-navy">TL-</code>) to confirm its authenticity.</p>
+          <p className="mt-4 text-muted-foreground">Enter a certificate ID (starts with <code className="font-mono text-[oklch(0.55_0.12_85)] font-semibold">TL-</code>) to confirm its authenticity.</p>
 
           <form onSubmit={onSubmit} className="mt-8 flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
@@ -42,10 +42,10 @@ function VerificationPage() {
                 value={id}
                 onChange={(e) => setId(e.target.value)}
                 placeholder="e.g. TL-PMP-2026-08245"
-                className="w-full rounded-full border border-border bg-card pl-11 pr-4 py-3.5 text-sm shadow-soft outline-none focus:border-navy/40 focus:ring-2 focus:ring-navy/15"
+                className="w-full rounded-full border border-border bg-card pl-11 pr-4 py-3.5 text-sm shadow-soft outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20"
               />
             </div>
-            <Button type="submit" size="lg" className="rounded-full bg-navy hover:bg-navy/90 px-8">Verify</Button>
+            <Button type="submit" size="lg" className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 px-8 font-semibold">Verify</Button>
           </form>
 
           <AnimatePresence>
@@ -87,7 +87,7 @@ function VerificationPage() {
           </AnimatePresence>
 
           <div className="mt-16 rounded-2xl border border-border bg-card p-6 shadow-soft flex items-start gap-4">
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gold/15 text-gold"><ShieldCheck className="h-5 w-5" /></div>
+            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gold/15 text-[oklch(0.55_0.12_85)]"><ShieldCheck className="h-5 w-5" /></div>
             <div>
               <div className="font-semibold">Tamper-proof credentials</div>
               <p className="text-sm text-muted-foreground mt-1">Every TotallyLearns certificate is cryptographically signed and verifiable against our public registry.</p>

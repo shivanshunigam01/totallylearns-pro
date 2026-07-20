@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 
 export function AnnouncementBar() {
   return (
-    <div className="relative overflow-hidden bg-navy text-primary-foreground">
+    <div className="relative overflow-hidden bg-navy text-white">
       <div className="absolute inset-0 opacity-30 bg-[linear-gradient(90deg,transparent,rgba(212,175,55,0.4),transparent)] bg-[length:200%_100%] animate-[shimmer_6s_linear_infinite]" />
       <div className="container-page relative flex items-center justify-center gap-2 py-2 text-center text-xs sm:text-sm">
         <Sparkles className="h-3.5 w-3.5 text-gold shrink-0" />

@@ -26,7 +26,7 @@ export function Benefits() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
               className="group rounded-2xl border border-border bg-card p-6 shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
             >
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-navy to-[oklch(0.4_0.22_275)] text-white shadow-glow">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-gold to-[oklch(0.65_0.14_75)] text-gold-foreground shadow-gold">
                 <b.icon className="h-5 w-5" />
               </div>
               <div className="mt-5 font-display text-lg font-bold">{b.title}</div>

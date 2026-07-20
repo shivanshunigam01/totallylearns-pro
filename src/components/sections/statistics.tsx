@@ -29,8 +29,8 @@ export function Statistics() {
   return (
     <section className="relative py-24">
       <div className="container-page">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy via-[oklch(0.24_0.18_270)] to-[oklch(0.16_0.14_265)] p-8 sm:p-12 lg:p-16 shadow-glow">
-          <div className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(circle_at_20%_10%,#D4AF37,transparent_40%),radial-gradient(circle_at_80%_100%,#F55C21,transparent_40%)]" />
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[oklch(0.2_0.02_80)] via-[oklch(0.24_0.03_85)] to-[oklch(0.14_0.02_80)] p-8 sm:p-12 lg:p-16 shadow-gold">
+          <div className="absolute inset-0 opacity-[0.14] bg-[radial-gradient(circle_at_20%_10%,#D4AF37,transparent_40%),radial-gradient(circle_at_80%_100%,#C5A059,transparent_40%)]" />
           <div className="absolute inset-0 opacity-[0.06] bg-[linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] bg-[size:40px_40px]" />
 
           <div className="relative grid gap-10 lg:grid-cols-[1fr_2fr] lg:items-center">
