@@ -1,24 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteLayout } from "@/components/layout/site-layout";
+import { Hero } from "@/components/sections/hero";
+import { TrustedCompanies } from "@/components/sections/trusted-companies";
+import { PopularCourses } from "@/components/sections/popular-courses";
+import { Categories } from "@/components/sections/categories";
+import { CloudCertifications } from "@/components/sections/cloud-certifications";
+import { Statistics } from "@/components/sections/statistics";
+import { Benefits } from "@/components/sections/benefits";
+import { VoucherBanner } from "@/components/sections/voucher-banner";
+import { LatestBlogs } from "@/components/sections/latest-blogs";
+import { Testimonials } from "@/components/sections/testimonials";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function HomePage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SiteLayout>
+      <Hero />
+      <TrustedCompanies />
+      <PopularCourses />
+      <Categories />
+      <CloudCertifications />
+      <Statistics />
+      <Benefits />
+      <VoucherBanner />
+      <LatestBlogs />
+      <Testimonials />
+    </SiteLayout>
   );
 }
