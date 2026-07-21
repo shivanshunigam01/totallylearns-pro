@@ -1,4 +1,4 @@
-import type { Course } from "@/lib/mock-data";
+import { courses, type Course } from "@/lib/mock-data";
 
 /** Match courses by title, category, slug, or description. */
 export function matchesCourseQuery(course: Course, query: string) {
@@ -12,4 +12,11 @@ export function matchesCourseQuery(course: Course, query: string) {
     course.short.toLowerCase().includes(q) ||
     course.difficulty.toLowerCase().includes(q)
   );
+}
+
+/** Live search suggestions for autocomplete dropdowns. */
+export function searchCourses(query: string, limit = 5): Course[] {
+  const q = query.trim();
+  if (!q) return [];
+  return courses.filter((c) => matchesCourseQuery(c, q)).slice(0, limit);
 }

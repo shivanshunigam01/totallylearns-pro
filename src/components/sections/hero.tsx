@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Play, Search, Sparkles, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Play, Sparkles, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SearchSuggest } from "@/components/shared/search-suggest";
 import { images } from "@/lib/mock-data";
 
 export function Hero() {
@@ -65,13 +66,18 @@ export function Hero() {
             className="mt-8 flex flex-col sm:flex-row items-stretch gap-3 max-w-xl"
           >
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <input
-                type="search"
+              <SearchSuggest
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={setQuery}
+                onSubmit={(q) => {
+                  void navigate({
+                    to: "/courses",
+                    search: q ? { q } : {},
+                  });
+                }}
                 placeholder="Try 'PMP', 'AWS', 'Azure AZ-104'…"
-                className="w-full rounded-full border border-border bg-card pl-11 pr-4 py-3.5 text-sm shadow-soft outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20"
+                iconClassName="left-4"
+                inputClassName="pl-11 py-3.5 shadow-soft"
               />
             </div>
             <Button type="submit" size="lg" className="rounded-full h-auto bg-gold text-gold-foreground hover:bg-gold/90 shadow-gold px-6 font-semibold">

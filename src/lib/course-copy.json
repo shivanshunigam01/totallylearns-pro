@@ -1,0 +1,468 @@
+﻿{
+    "26291":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  [
+                                "You will learn to: Execute world-class information systems audit procedures",
+                                "Design and implement effective IT governance frameworks",
+                                "Manage and protect information assets through systematic controls",
+                                "Evaluate IT infrastructure and operations for compliance",
+                                "Develop risk-based audit plans aligned with business objectives"
+                            ],
+                  "description":  [
+                                      "This comprehensive CISA certification course provides the essential foundation for professionals pursuing excellence in information systems auditing, control, and security. As the globally recognized standard for IT auditors, this training delivers the critical knowledge and practical skills needed to pass the rigorous CISA examination and excel in high-demand audit roles. According to ISACA’s 2023 State of Cybersecurity Report , organizations face increasing pressure to strengthen their audit functions, making this course more valuable than ever for career advancement.",
+                                      "This intensive CISA certification course goes beyond theoretical concepts to provide real-world audit methodologies and risk assessment frameworks. Through case studies from leading industries and expert-led instruction, you’ll master the domains that define successful information systems auditing in today’s complex digital landscape.",
+                                      "Our CISA certification course stands out through its focus on practical audit application and career transformation. Unlike other programs, this course provides access to real audit scenarios and templates, ensuring you develop the exact skills employers seek in certified information systems auditors.",
+                                      "The demand for professionals completing a CISA certification course continues to accelerate as digital transformation increases audit complexities. Research from Forrester indicates that organizations with CISA-certified staff report 40% fewer audit deficiencies, demonstrating the tangible value of this CISA certification course for organizational resilience."
+                                  ],
+                  "duration":  "24 hours",
+                  "excerpt":  "Master IT auditing with our ultimate CISA certification course. Get certified in 8 weeks with expert instruction and pass guarantee. Advance your cybersecurity audit career today!",
+                  "highlights":  {
+
+                                 }
+              },
+    "23583":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  17463,
+                  "learn":  {
+
+                            },
+                  "description":  [
+                                      "This comprehensive course provides everything you need to prepare for the Cisco CCNA 200-301 exam, the industry-standard certification for networking professionals. The CCNA validates your ability to install, configure, operate, and troubleshoot medium-sized routed and switched networks and forms the essential foundation for all other Cisco certifications.",
+                                      "In a world powered by connectivity, network skills are more critical than ever. This course provides both the theoretical knowledge and hands-on practical skills required to manage crucial network infrastructure, making you an invaluable asset to any organization.",
+                                      "To successfully complete this course and prepare for the exam, you will need:",
+                                      "The CCNA is an associate-level certification designed to be accessible to dedicated learners."
+                                  ],
+                  "duration":  "52 hours",
+                  "excerpt":  "Build a solid foundation for advanced specializations in security, wireless, or automation.",
+                  "highlights":  {
+
+                                 }
+              },
+    "24925":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  {
+
+                            },
+                  "description":  [
+                                      "This expert-level course is designed to prepare you for the AZ-400 certification, validating your skills in combining people, processes, and technologies to continuously deliver valuable products and services. A DevOps Engineer is a key role in modern IT, streamlining delivery by improving collaboration, automating workflows, and implementing continuous feedback.",
+                                      "You will learn to design and implement strategies for collaboration, code, infrastructure, source control, security, compliance, continuous integration, testing, delivery, monitoring, and feedback. This course empowers you to lead your organization’s DevOps transformation and optimize the entire software delivery lifecycle on the Microsoft Azure platform.",
+                                      "To successfully complete this course and prepare for the exam, you will need:",
+                                      "This is an expert-level certification with specific prerequisites set by Microsoft."
+                                  ],
+                  "duration":  "32 hours",
+                  "excerpt":  "Pass the AZ-400 DevOps Engineer Expert exam with confidence.",
+                  "highlights":  {
+
+                                 }
+              },
+    "26857":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  [
+                                "You will learn to: Master AWS cloud concepts and global infrastructure components",
+                                "Explain the business value and economics of AWS cloud services",
+                                "Identify AWS security measures and compliance frameworks",
+                                "Understand AWS pricing models, billing, and support plans",
+                                "Recognize core AWS services and their practical applications"
+                            ],
+                  "description":  [
+                                      "AZ-104 Certification Training – Microsoft Azure Administrator Microsoft Power BI Data Analyst PL-300 Certification Data Science Certification Course",
+                                      "This comprehensive AWS Certified Cloud Practitioner Certification Training provides the ideal foundation for individuals beginning their cloud computing journey with Amazon Web Services. As AWS’s entry-level certification, this Training delivers the fundamental knowledge and cloud concepts necessary to pass the CLF-C02 exam and establish a strong understanding of cloud fundamentals. According to Amazon’s 2024 Cloud Skills Report , demand for AWS-certified professionals has increased by 80% in the past year, making this Training more valuable than ever for career starters and technology enthusiasts.",
+                                      "This accessible AWS Certified Cloud Practitioner Certification Training transforms complex cloud concepts into easily understandable modules designed specifically for learners with limited technical background. Through practical business scenarios and real-world cloud examples, you’ll build the confidence needed to not only pass the certification exam but also contribute meaningfully to cloud discussions within your organization.",
+                                      "Our Training distinguishes itself through its beginner-focused methodology and comprehensive support system. Unlike other technical courses, this Training is specifically crafted for non-technical professionals, ensuring anyone can develop cloud literacy regardless of their technical background or previous experience level."
+                                  ],
+                  "duration":  "24 hours",
+                  "excerpt":  "Complete AWS Certified Cloud Practitioner certification training for beginners. Get certified in 30 days with our proven study plan, 500+ practice questions, and expert guidance. Start your cloud career today!",
+                  "highlights":  {
+
+                                 }
+              },
+    "25460":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  {
+
+                            },
+                  "description":  [
+                                      "Microsoft Power BI Data Analyst PL-300 Certification Data Science Certification Course",
+                                      "This comprehensive course is designed to prepare you for the Tableau Certified Data Analyst exam, validating your skills in one of the world’s most popular and powerful data visualization platforms. In today’s data-driven world, the ability to explore, analyze, and communicate insights visually is not just a skill—it’s a superpower.",
+                                      "You will learn to connect to various data sources, create interactive dashboards, and build complex calculations to uncover hidden patterns and trends. This course moves from foundational concepts to advanced analytics, empowering you to turn complex data into clear, actionable insights that inform strategy and create impact.",
+                                      "To successfully complete this course and prepare for the certification, you will need:"
+                                  ],
+                  "duration":  "24 hours",
+                  "excerpt":  "Pass the Tableau Certified Data Analyst exam with confidence.",
+                  "highlights":  {
+
+                                 }
+              },
+    "26604":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  [
+                                "You will learn to: Design and manage enterprise information security programs",
+                                "Develop and implement information security governance frameworks",
+                                "Manage information risk and compliance requirements effectively",
+                                "Lead incident response and security operations teams",
+                                "Align security strategy with business objectives and goals"
+                            ],
+                  "description":  [
+                                      "This comprehensive CISM certification course delivers the essential foundation for professionals pursuing excellence in information security management and seeking global career advancement. As the world’s premier information security management credential, this course provides the critical knowledge and practical skills needed to pass the rigorous CISM examination and excel in high-demand security leadership roles. According to ISACA’s 2023 State of Cybersecurity Report , organizations face an increasing shortage of qualified security managers, making this course more valuable than ever for career transformation.",
+                                      "This intensive CISM certification course goes beyond technical concepts to provide strategic security management frameworks and governance principles. Through real-world case studies and expert-led instruction, you’ll master the domains that define successful information security management in today’s complex threat landscape.",
+                                      "Our CISM certification course stands out through its focus on practical security management application and career transformation. Unlike other programs, this course provides access to real security governance scenarios and templates, ensuring you develop the exact skills employers seek in certified information security managers.",
+                                      "The demand for professionals completing a CISM certification course continues to accelerate as organizations face increasing cybersecurity challenges. Research from Cybersecurity Ventures predicts 3.5 million unfilled cybersecurity jobs globally in 2024, making this course essential for professionals seeking leadership positions in information security."
+                                  ],
+                  "duration":  "20 hours",
+                  "excerpt":  "Master information security management with our ultimate CISM certification course. Get certified in 8 weeks with expert instruction and pass guarantee. Advance your cybersecurity leadership career today!",
+                  "highlights":  {
+
+                                 }
+              },
+    "24175":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  {
+
+                            },
+                  "description":  [
+                                      "This comprehensive course is engineered to prepare you for the AWS Certified Solutions Architect – Associate (SAA-C03) exam. As businesses rapidly migrate to the cloud, the ability to architect secure, high-performing, resilient, and cost-efficient AWS solutions is a critical and in-demand skill.",
+                                      "You will learn to design systems on AWS by leveraging its vast ecosystem of services. This course combines deep theoretical knowledge with practical, hands-on labs to transform you into a capable cloud architect, ready to tackle real-world challenges and advance your career.",
+                                      "To successfully complete this course and prepare for the exam, you will need:",
+                                      "This course is designed to be accessible, but some foundational knowledge is highly beneficial."
+                                  ],
+                  "duration":  "32 hours",
+                  "excerpt":  "Pass the AWS Solutions Architect - Associate exam with confidence.",
+                  "highlights":  {
+
+                                 }
+              },
+    "26072":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  [
+                                "You will learn to: Master data preparation and transformation using Power Query",
+                                "Design and implement scalable data models for enterprise analytics",
+                                "Create interactive reports and advanced data visualizations",
+                                "Implement DAX formulas for complex calculations and business metrics",
+                                "Apply data security and governance best practices"
+                            ],
+                  "description":  [
+                                      "PL-300 certification represents the gold standard for professionals seeking to validate their expertise in Microsoft Power BI and business intelligence. This comprehensive program delivers the essential knowledge and practical skills needed to transform raw data into compelling business insights and pass the prestigious Microsoft certification exam. According to the Microsoft Work Trend Index , data analytics skills are among the top three most demanded capabilities in today’s job market, making this PL-300 certification more valuable than ever.",
+                                      "This intensive PL-300 certification training goes beyond basic dashboard creation to provide enterprise-level data modeling, DAX formula mastery, and advanced visualization techniques. Through real-world business scenarios and hands-on labs, you’ll learn to design scalable analytics solutions that drive strategic decision-making across organizations.",
+                                      "Our PL-300 certification program stands out through its emphasis on practical, business-relevant skills and comprehensive career support. Unlike other programs, this training provides live project experience with actual business datasets, ensuring you develop the exact skills employers seek in certified Power BI professionals.",
+                                      "The demand for professionals with PL-300 certification continues to surge as organizations increasingly rely on data-driven decision making. Research from Burning Glass Technologies shows that positions requiring Power BI skills have grown 89% over the past three years, making this certificate essential for career advancement in analytics."
+                                  ],
+                  "duration":  "8 hours",
+                  "excerpt":  "Master Power BI with our PL-300 certification training. Get certified in 6 weeks with hands-on labs, expert instruction, and exam guarantee. Start your data analytics journey today!",
+                  "highlights":  {
+
+                                 }
+              },
+    "24452":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  {
+
+                            },
+                  "description":  [
+                                      "This expert-level course is designed to prepare you for the AZ-305 certification, validating your advanced skills in designing cloud and hybrid solutions on Microsoft Azure. As organizations accelerate their digital transformation, the ability to architect solutions that meet business needs while optimizing costs and security is paramount.",
+                                      "You will learn to translate business requirements into secure, scalable, and reliable Azure architectures. This course provides deep, practical knowledge across compute, network, storage, and security, empowering you to make critical design decisions and become a trusted advisor in cloud initiatives.",
+                                      "To successfully complete this course and prepare for the exam, you will need:",
+                                      "This is an expert-level certification with specific prerequisites set by Microsoft."
+                                  ],
+                  "duration":  "24 hours",
+                  "excerpt":  "Position yourself as a senior cloud architect and lead digital transformation projects.",
+                  "highlights":  {
+
+                                 }
+              },
+    "27186":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  [
+                                "You will learn to: Understand core cloud concepts and Azure architectural components",
+                                "Explain Azure security, privacy, compliance, and trust methodologies",
+                                "Identify Azure pricing models, service level agreements, and service lifecycle",
+                                "Recognize core Azure services and their practical business applications",
+                                "Master fundamental cloud governance and management features"
+                            ],
+                  "description":  [
+                                      "AZ-104 Certification Training – Microsoft Azure Administrator",
+                                      "This comprehensive AZ-900 certification training provides the perfect foundation for professionals beginning their cloud computing journey with Microsoft Azure. As the essential entry point to Microsoft training delivers the fundamental knowledge needed to pass the Azure Fundamentals exam and establish crucial cloud literacy. According to Microsoft’s 2024 Digital Skills Report , cloud fundamentals knowledge has become a prerequisite for 65% of modern IT roles, making this AZ-900 certification training more valuable than ever for career advancement.",
+                                      "This accessible AZ-900 certification training transforms complex cloud concepts into easily understandable modules designed specifically for beginners and non-technical professionals. Through practical business scenarios and clear explanations, you’ll build the confidence to not only pass the certification exam but also participate meaningfully in cloud conversations within your organization.",
+                                      "Our AZ-900 certification training stands out through its beginner-focused approach and comprehensive learning support system. Unlike technical deep-dive courses, this training is specifically designed for professionals across all departments, ensuring anyone can develop essential cloud knowledge regardless of their technical background."
+                                  ],
+                  "duration":  "24 hours",
+                  "excerpt":  "Master cloud fundamentals with our ultimate AZ-900 certification training. Get certified in 3 weeks with expert guidance and pass guaranteed. Launch your Azure career today!",
+                  "highlights":  {
+
+                                 }
+              },
+    "25461":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  [
+                                "You will learn to: Master Python programming for data analysis and machine learning",
+                                "Apply statistical analysis and hypothesis testing to business problems",
+                                "Build and deploy machine learning models for real-world applications",
+                                "Create compelling data visualizations that drive business decisions",
+                                "Handle big data technologies and cloud platforms effectively"
+                            ],
+                  "description":  [
+                                      "Data Science certification course is designed to transform beginners into job-ready data scientists through immersive, project-based learning. According to the U.S. Bureau of Labor Statistics , data scientist roles are projected to grow 36% from 2021 to 2031, making this Data Science certification course more valuable than ever for career changers and advancing professionals. Our industry-aligned Data Science certification course provides the practical skills and portfolio you need to succeed in this high-demand field.",
+                                      "This immersive Data Science certification course goes beyond theoretical concepts to deliver hands-on experience with real-world datasets and business problems. Through expert-led instruction and personalized mentorship, you’ll master the complete data science workflow from data collection to machine learning deployment.",
+                                      "Our Data Science certification course stands out through its emphasis on practical, employer-valued skills and career transformation support. Unlike other programs, this Data Science certification course provides 1:1 mentorship and a job guarantee, ensuring your success in the competitive data science job market.",
+                                      "Completing our Data Science certification course opens doors to numerous high-growth career paths with significant salary potential. According to Glassdoor’s 50 Best Jobs in America , data scientist ranks among the top three positions for career satisfaction and compensation. This Data Science certification course provides the practical experience and industry recognition needed to secure these coveted roles."
+                                  ],
+                  "duration":  "48 hours",
+                  "excerpt":  "Launch your career with our comprehensive Data Science certification course. Master Python, ML, and statistical analysis with hands-on projects. Get certified and job-ready in 6 months with industry mentorship.",
+                  "highlights":  {
+
+                                 }
+              },
+    "25059":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  {
+
+                            },
+                  "description":  [
+                                      "This comprehensive course is designed to prepare you for the AI-102 certification, validating your skills in using Azure Cognitive Services and Azure Applied AI to build powerful, cutting-edge artificial intelligence solutions. As AI transforms industries, the ability to architect, implement, and monitor AI workloads on a scalable cloud platform is a critical and in-demand skill.",
+                                      "You will learn to use Azure’s AI service portfolio to create solutions for vision, language, speech, and decision-making. This course combines theory with hands-on labs, empowering you to integrate AI capabilities into applications, making them more intelligent, accessible, and impactful.",
+                                      "To successfully complete this course and prepare for the exam, you will need:",
+                                      "This is an associate-level certification, and while there are no formal prerequisites from Microsoft, specific foundational knowledge is required for success."
+                                  ],
+                  "duration":  "21 hours",
+                  "excerpt":  "Pass the AI-102 Azure AI Engineer Associate exam with confidence.",
+                  "highlights":  {
+
+                                 }
+              },
+    "27448":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  [
+                                "You will learn to: Identify and mitigate security threats, attacks, and vulnerabilities",
+                                "Implement secure network architectures and systems design",
+                                "Execute risk management and compliance best practices",
+                                "Perform security operations and incident response procedures",
+                                "Understand cryptography and public key infrastructure (PKI) concepts"
+                            ],
+                  "description":  [
+                                      "CISM Certification Course – Certified Information Security Manager",
+                                      "This comprehensive CompTIA Security+ Certification Training provides the essential foundation for launching a successful career in the high-demand field of cybersecurity. As the industry’s leading entry-level security certification, this CompTIA Security+ Certification Training delivers the practical skills and knowledge needed to pass the rigorous SY0-701 exam and defend against modern threats. According to CyberSeek, there are over 500,000 unfilled cybersecurity jobs in the U.S. alone, making this CompTIA Security+ Certification Training more valuable than ever for career changers and IT professionals.",
+                                      "This hands-on CompTIA Security+ Certification Training goes beyond theory to provide real-world scenarios and practical labs. Through expert-led instruction and immersive exercises, you’ll learn to identify vulnerabilities, respond to incidents, and implement secure solutions from day one.",
+                                      "Our CompTIA Security+ Certification Training stands out through its emphasis on practical, job-ready skills and comprehensive career support. Unlike other programs, this CompTIA Security+ Certification Training provides hands-on lab environments and real security tools, ensuring you develop the exact technical abilities employers seek in entry-level security professionals."
+                                  ],
+                  "duration":  "21 hours",
+                  "excerpt":  "Launch your cybersecurity career with our ultimate CompTIA Security+ Certification Training. Get certified in 8 weeks with hands-on labs and pass your exam guaranteed. Become a security professional today!",
+                  "highlights":  {
+
+                                 }
+              },
+    "25670":  {
+                  "audience":  [
+                                   "You will learn to: Facilitate Scrum ceremonies effectively and maximize their value",
+                                   "Coach teams in self-organization and cross-functionality",
+                                   "Remove impediments and shield the team from external distractions",
+                                   "Apply Scrum values and principles to real-world challenges",
+                                   "Measure and improve team performance using Agile metrics"
+                               ],
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12657,
+                  "learn":  [
+                                "You will learn to: Facilitate Scrum ceremonies effectively and maximize their value",
+                                "Coach teams in self-organization and cross-functionality",
+                                "Remove impediments and shield the team from external distractions",
+                                "Apply Scrum values and principles to real-world challenges",
+                                "Measure and improve team performance using Agile metrics"
+                            ],
+                  "description":  [
+                                      "Certified ScrumMaster Training transforms professionals into effective Agile leaders who can guide teams to remarkable results. This comprehensive Certified ScrumMaster Training program delivers the foundational knowledge and practical skills needed to excel in Scrum environments and pass the prestigious CSM certification exam. As organizations worldwide embrace Agile methodologies, the demand for qualified Scrum Masters has skyrocketed, with certified professionals commanding significant salary premiums and career advancement opportunities.",
+                                      "This goes beyond theoretical concepts to provide real-world applications that you can implement immediately in your workplace. Through interactive exercises, case studies, and expert guidance, you’ll learn to facilitate Scrum events, remove impediments, and foster self-organizing teams that deliver exceptional value.",
+                                      "Our Certified ScrumMaster Training stands out from other programs because we focus on practical application rather than just theoretical knowledge. According to the 15th State of Agile Report , organizations practicing Agile are 2.3 times more likely to exceed their business goals, making this training more valuable than ever.",
+                                      "The demand for professionals with proper Certified ScrumMaster Training continues to surge across industries. A recent study by the Scrum Alliance shows that organizations with certified Scrum Masters report 65% higher project success rates compared to those without. This Training prepares you to meet this growing demand with practical skills that employers value."
+                                  ],
+                  "duration":  "24 hours",
+                  "excerpt":  "Our Certified ScrumMaster Training provides the essential framework for mastering Agile methodologies. Get certified in 2 days with expert instructors and practical, real-world scenarios.",
+                  "highlights":  {
+
+                                 }
+              },
+    "23452":  {
+                  "audience":  [
+                                   "You will learn to: Master agile principles and mindset across Scrum, Kanban, Lean, and XP",
+                                   "Facilitate effective agile ceremonies and maximize team collaboration",
+                                   "Implement risk management strategies in agile environments",
+                                   "Apply agile metrics and reporting techniques for better decision-making",
+                                   "Coach teams in continuous improvement and adaptive planning"
+                               ],
+                  "prerequisites":  {
+
+                                    },
+                  "students":  6574,
+                  "learn":  [
+                                "You will learn to: Master agile principles and mindset across Scrum, Kanban, Lean, and XP",
+                                "Facilitate effective agile ceremonies and maximize team collaboration",
+                                "Implement risk management strategies in agile environments",
+                                "Apply agile metrics and reporting techniques for better decision-making",
+                                "Coach teams in continuous improvement and adaptive planning"
+                            ],
+                  "description":  [
+                                      "Top Certified ScrumMaster Training \u0026 100% Certification Data Science Certification Course Top Certified ScrumMaster Training \u0026 100% Certification",
+                                      "PMI ACP Certification represents the gold standard for professionals seeking to validate their expertise in agile principles and practices across multiple methodologies. This comprehensive PMI ACP Certification Training delivers the essential knowledge and practical skills needed to excel in today’s dynamic project environments and pass the prestigious PMI-ACP exam on your first attempt. According to the PMI Talent Gap Report , organizations are increasingly adopting agile approaches, creating massive demand for certified professionals who can lead successful agile transformations.",
+                                      "This PMI ACP Certification training goes beyond theoretical concepts to provide real-world applications that you can implement immediately in your workplace. Through interactive exercises, case studies, and expert guidance from certified instructors, you’ll learn to apply agile principles effectively across Scrum, Kanban, Lean, XP, and other popular frameworks.",
+                                      "Our training program stands out from other agile certifications because we focus on practical application across multiple methodologies rather than limiting you to a single framework. According to the 15th State of Agile Report , organizations practicing agile are 2.3 times more likely to exceed their business goals, making this more valuable than ever for career advancement."
+                                  ],
+                  "duration":  "28 hours",
+                  "excerpt":  "Our PMI ACP Certification training provides comprehensive Agile skills across Scrum, Kanban \u0026 Lean. Get certified in 8 weeks with expert instructors and pass the exam guaranteed. Boost your career today!",
+                  "highlights":  {
+
+                                 }
+              },
+    "26769":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  [
+                                "You will learn to: Manage Azure identities and governance effectively",
+                                "Implement and manage storage solutions across Azure services",
+                                "Deploy and maintain Azure compute resources efficiently",
+                                "Configure and manage virtual networking infrastructure",
+                                "Monitor and maintain Azure resources and services"
+                            ],
+                  "description":  [
+                                      "This comprehensive AZ-104 certification training provides the essential foundation for professionals pursuing expertise in Microsoft Azure administration and cloud infrastructure management. As the fundamental certification for Azure administrators, this training delivers the critical hands-on skills needed to pass the rigorous AZ-104 examination and excel in cloud administration roles. According to Microsoft’s Cloud Skills Report , Azure administrator roles have grown 89% in the past year, making this AZ-104 certification training more valuable than ever for career advancement.",
+                                      "This intensive AZ-104 certification training goes beyond theoretical concepts to provide real-world Azure management scenarios and practical infrastructure solutions. Through hands-on labs and expert-led instruction, you’ll master the core domains that define successful Azure administration in today’s cloud-first business environment.",
+                                      "Our AZ-104 certification training stands out through its emphasis on practical Azure administration and real-world cloud management skills. Unlike other programs, this training provides access to live Azure environments and practical scenarios, ensuring you develop the exact technical skills employers seek in certified Azure administrators.",
+                                      "The demand for professionals completing AZ-104 certification training continues to surge as organizations accelerate their cloud migration strategies. Research from Flexera’s Cloud Report shows that 90% of enterprises now use Azure, creating massive demand for skilled administrators who have completed proper training ."
+                                  ],
+                  "duration":  "24 hours",
+                  "excerpt":  "Master Azure administration with our ultimate AZ-104 certification training. Get certified in 6 weeks with hands-on labs and expert instruction. Launch your cloud career with Microsoft Azure today!",
+                  "highlights":  {
+
+                                 }
+              },
+    "23828":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  4374,
+                  "learn":  {
+
+                            },
+                  "description":  [
+                                      "This targeted course is designed to prepare you for the PMI Risk Management Professional (PMI-RMP)® exam, the global standard for recognizing expertise in project risk management. In an uncertain world, the ability to proactively identify, analyze, and mitigate threats while capitalizing on opportunities is a critical and highly sought-after skill.",
+                                      "This program delves deep into the principles and practices of risk management, equipping you to protect project value, ensure successful delivery, and significantly contribute to organizational resilience.",
+                                      "To successfully complete this course and prepare for the exam, you will need:",
+                                      "This course provides the training hours required for the exam application. The following prerequisites are set and verified by PMI."
+                                  ],
+                  "duration":  "40 hours",
+                  "excerpt":  "Pass the PMI-RMP® exam with confidence. Act as a risk management authority on your projects and within your organization. Minimize negative impacts and maximize positive outcomes, saving time and money. Validate your specialized skills and enhance your career profile.",
+                  "highlights":  {
+
+                                 }
+              },
+    "26295":  {
+                  "audience":  {
+
+                               },
+                  "prerequisites":  {
+
+                                    },
+                  "students":  12656,
+                  "learn":  [
+                                "You will learn to: Lead and direct cross-functional project teams effectively",
+                                "Master predictive, agile, and hybrid project approaches",
+                                "Manage project scope, schedule, budget, and quality standards",
+                                "Navigate complex stakeholder relationships and communications",
+                                "Implement risk management and quality control processes"
+                            ],
+                  "description":  [
+                                      "This comprehensive PMI PMP certification course delivers the essential foundation for professionals pursuing excellence in project management and seeking global career advancement. As the world’s leading project management credential, this PMI PMP certification course provides the critical knowledge and practical skills needed to pass the rigorous PMP examination and excel in high-demand project leadership roles. According to PMI’s 2023 Talent Gap Report , organizations will need 25 million new project professionals by 2030, making this PMI PMP certification course more valuable than ever for career transformation.",
+                                      "This intensive PMI PMP certification course goes beyond theoretical concepts to provide real-world project management methodologies and leadership frameworks. Through case studies from global industries and expert-led instruction, you’ll master the domains that define successful project management in today’s complex business environment.",
+                                      "Our PMI PMP certification course stands out through its focus on practical application and career transformation. Unlike other programs, this PMI PMP certification course provides access to real project scenarios and templates, ensuring you develop the exact skills employers seek in certified project management professionals.",
+                                      "Manage project scope, schedule, budget, and quality standards"
+                                  ],
+                  "duration":  "35 hours",
+                  "excerpt":  "Master project management with our ultimate PMI PMP certification course. Get certified in 8 weeks with expert instruction and pass guarantee. Boost your salary and career prospects today!",
+                  "highlights":  {
+
+                                 }
+              }
+}

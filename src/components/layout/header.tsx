@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Search, ChevronDown, CreditCard, Sparkles, Briefcase, Cloud, ShieldCheck, BarChart3, Infinity as InfinityIcon, Network, Settings2, BadgeCheck, Zap } from "lucide-react";
+import { Menu, X, ChevronDown, CreditCard, Sparkles, Briefcase, Cloud, ShieldCheck, BarChart3, Infinity as InfinityIcon, Network, Settings2, BadgeCheck, Zap } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
+import { SearchSuggest } from "@/components/shared/search-suggest";
 import { AnnouncementBar } from "./announcement-bar";
 import { categories } from "@/lib/mock-data";
 import { siteContact } from "@/lib/site-config";
@@ -110,17 +111,19 @@ export function Header() {
             }}
             className="hidden md:flex flex-1 max-w-md"
           >
-            <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search courses, certifications…"
-                className="w-full rounded-full border border-white/15 bg-white/5 pl-10 pr-14 py-2 text-sm text-white placeholder:text-white/45 outline-none focus:border-gold/50 focus:ring-2 focus:ring-gold/20 transition"
-              />
-              <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 hidden lg:inline-flex h-5 items-center rounded border border-white/15 bg-white/10 px-1.5 font-mono text-[10px] text-white/55">⌘K</kbd>
-            </div>
+            <SearchSuggest
+              value={searchQuery}
+              onChange={setSearchQuery}
+              onSubmit={goSearch}
+              placeholder="Search courses, certifications…"
+              iconClassName="text-white/50"
+              inputClassName="border-white/15 bg-white/5 py-2 text-white placeholder:text-white/45"
+              endAdornment={
+                <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 hidden lg:inline-flex h-5 items-center rounded border border-white/15 bg-white/10 px-1.5 font-mono text-[10px] text-white/55">
+                  ⌘K
+                </kbd>
+              }
+            />
           </form>
 
           {/* Desktop nav */}
@@ -187,13 +190,12 @@ export function Header() {
                 }}
                 className="relative mt-6"
               >
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <input
-                  type="search"
+                <SearchSuggest
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-full border border-border bg-card/60 pl-10 pr-4 py-2.5 text-sm"
+                  onChange={setSearchQuery}
+                  onSubmit={goSearch}
                   placeholder="Search courses…"
+                  inputClassName="bg-card/60"
                 />
               </form>
               <nav className="mt-6 flex flex-col gap-1">

@@ -8,7 +8,8 @@ export function cn(...inputs: ClassValue[]) {
 const usdFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
-  maximumFractionDigits: 0,
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
 });
 
 /** Format a number as US Dollars ($) with en-US grouping. */
