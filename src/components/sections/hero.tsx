@@ -33,7 +33,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-semibold text-foreground"
           >
             <Sparkles className="h-3.5 w-3.5 text-[oklch(0.55_0.12_85)]" />
-            #1 Certification Partner · Trusted by 100,000+ Learners
+            Totally Learns · #1 Certification Partner · Trusted by 100,000+ Learners
           </motion.span>
 
           <motion.h1
@@ -42,6 +42,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.05 }}
             className="mt-6 font-display font-black text-[clamp(2.2rem,5.4vw,4.1rem)] leading-[1.05] tracking-tight text-foreground"
           >
+            <span className="sr-only">Totally Learns — </span>
             Master in-demand skills with PMI, AWS, and Azure to unlock{" "}
             <span className="text-gradient-brand">tomorrow's career opportunities</span>
           </motion.h1>

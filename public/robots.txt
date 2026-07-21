@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow:
 
+# Help Google discover Totally Learns pages
 Sitemap: https://totallylearns.com/sitemap.xml
+

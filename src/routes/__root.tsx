@@ -13,19 +13,22 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { siteContact } from "../lib/site-config";
 
-const SITE_TITLE = "TotallyLearns — Premium Certification Training for Professionals";
+const SITE_TITLE = "Totally Learns (TotallyLearns) — PMP, AWS & Azure Certification Training";
 const SITE_DESCRIPTION =
-  "Enterprise-grade certification training in project management, cloud, cybersecurity, DevOps and analytics. PMP, AWS, Azure, CISM and more — trusted in 25+ countries.";
+  "Totally Learns (TotallyLearns) is a premium certification training platform for PMP, PMI, AWS, Azure, CISM and more. Learn in-demand skills and unlock tomorrow's career opportunities — trusted in 25+ countries.";
 const OG_IMAGE = `${siteContact.siteUrl}/images/logo.webp`;
 
 const orgJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "EducationalOrganization"],
   name: "TotallyLearns",
+  alternateName: ["Totally Learns", "Totallylearns", "Totally Learns Academy"],
   url: siteContact.siteUrl,
   logo: OG_IMAGE,
+  image: OG_IMAGE,
   email: siteContact.email,
   telephone: siteContact.phone,
+  description: SITE_DESCRIPTION,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Sector 4",
@@ -34,14 +37,28 @@ const orgJsonLd = {
     postalCode: "201301",
     addressCountry: "IN",
   },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: siteContact.phone,
+    contactType: "customer support",
+    email: siteContact.email,
+    areaServed: "IN",
+    availableLanguage: ["English", "Hindi"],
+  },
   sameAs: [siteContact.whatsappHref.split("?")[0]],
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "TotallyLearns",
+  name: "Totally Learns",
+  alternateName: ["TotallyLearns", "Totallylearns"],
   url: siteContact.siteUrl,
+  inLanguage: "en-IN",
+  publisher: {
+    "@type": "Organization",
+    name: "TotallyLearns",
+  },
   potentialAction: {
     "@type": "SearchAction",
     target: `${siteContact.siteUrl}/courses?q={search_term_string}`,
@@ -116,27 +133,32 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
-      { name: "author", content: "TotallyLearns" },
-      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "author", content: "Totally Learns" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { name: "googlebot", content: "index, follow" },
       { name: "theme-color", content: "#D4AF37" },
       {
         name: "keywords",
         content:
-          "PMP, AWS, Azure, CISM, certification training, TotallyLearns, online courses, cyber security",
+          "Totally Learns, TotallyLearns, totally learns, PMP training, AWS certification, Azure certification, PMI, CISM, online certification courses India",
       },
-      { property: "og:title", content: "TotallyLearns — Premium Certification Training" },
+      { property: "og:title", content: "Totally Learns (TotallyLearns) — PMP, AWS & Azure Certification Training" },
       {
         property: "og:description",
-        content: "Certification-first learning for professionals. PMP, AWS, Azure, Cyber Security and more.",
+        content:
+          "Totally Learns offers premium PMP, AWS, Azure and cybersecurity certification training for professionals worldwide.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "TotallyLearns" },
+      { property: "og:site_name", content: "Totally Learns" },
       { property: "og:url", content: siteContact.siteUrl },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "TotallyLearns — Premium Certification Training" },
-      { name: "twitter:description", content: "Certification-first learning trusted in 25+ countries." },
+      { name: "twitter:title", content: "Totally Learns — Certification Training" },
+      {
+        name: "twitter:description",
+        content: "Search Totally Learns for PMP, AWS, Azure and career certification courses.",
+      },
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
