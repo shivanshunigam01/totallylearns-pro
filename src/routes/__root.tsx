@@ -11,6 +11,43 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { siteContact } from "../lib/site-config";
+
+const SITE_TITLE = "TotallyLearns — Premium Certification Training for Professionals";
+const SITE_DESCRIPTION =
+  "Enterprise-grade certification training in project management, cloud, cybersecurity, DevOps and analytics. PMP, AWS, Azure, CISM and more — trusted in 25+ countries.";
+const OG_IMAGE = `${siteContact.siteUrl}/images/logo.webp`;
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "TotallyLearns",
+  url: siteContact.siteUrl,
+  logo: OG_IMAGE,
+  email: siteContact.email,
+  telephone: siteContact.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Sector 4",
+    addressLocality: "Noida",
+    addressRegion: "Uttar Pradesh",
+    postalCode: "201301",
+    addressCountry: "IN",
+  },
+  sameAs: [siteContact.whatsappHref.split("?")[0]],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "TotallyLearns",
+  url: siteContact.siteUrl,
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${siteContact.siteUrl}/courses?q={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
+};
 
 function NotFoundComponent() {
   return (
@@ -77,26 +114,44 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "TotallyLearns — Premium Certification Training for Professionals" },
-      { name: "description", content: "Enterprise-grade certification training in project management, cloud, cybersecurity, DevOps and analytics. PMP, AWS, Azure, CISM and more — trusted in 25+ countries." },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
       { name: "author", content: "TotallyLearns" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "theme-color", content: "#D4AF37" },
+      {
+        name: "keywords",
+        content:
+          "PMP, AWS, Azure, CISM, certification training, TotallyLearns, online courses, cyber security",
+      },
       { property: "og:title", content: "TotallyLearns — Premium Certification Training" },
-      { property: "og:description", content: "Certification-first learning for professionals. PMP, AWS, Azure, Cyber Security and more." },
+      {
+        property: "og:description",
+        content: "Certification-first learning for professionals. PMP, AWS, Azure, Cyber Security and more.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "TotallyLearns" },
+      { property: "og:url", content: siteContact.siteUrl },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "TotallyLearns — Premium Certification Training" },
       { name: "twitter:description", content: "Certification-first learning trusted in 25+ countries." },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "any" },
+      { rel: "canonical", href: siteContact.siteUrl },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "64x64" },
       { rel: "shortcut icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap",
+      },
+      { rel: "preload", href: "/images/logo.webp", as: "image", type: "image/webp" },
     ],
   }),
   shellComponent: RootShell,
@@ -110,6 +165,14 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en-IN">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
       </head>
       <body className="bg-background text-foreground antialiased">
         {children}

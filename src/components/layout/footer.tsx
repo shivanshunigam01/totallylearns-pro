@@ -46,6 +46,12 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <a href={siteContact.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-gold transition">
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                WhatsApp {siteContact.whatsapp}
+              </a>
+            </li>
+            <li>
               <a href={siteContact.emailHref} className="inline-flex items-center gap-2 hover:text-gold transition">
                 <Mail className="h-4 w-4 shrink-0" />
                 {siteContact.email}
@@ -57,9 +63,23 @@ export function Footer() {
             </li>
           </ul>
           <div className="mt-6 flex gap-2">
-            {[Linkedin, Instagram, Facebook, Twitter, Youtube, MessageCircle].map((I, i) => (
-              <a key={i} href="#" aria-label="social" className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 hover:bg-gold hover:text-gold-foreground hover:border-gold transition">
-                <I className="h-4 w-4" />
+            {[
+              { Icon: Linkedin, href: "#", label: "LinkedIn" },
+              { Icon: Instagram, href: "#", label: "Instagram" },
+              { Icon: Facebook, href: "#", label: "Facebook" },
+              { Icon: Twitter, href: "#", label: "Twitter" },
+              { Icon: Youtube, href: "#", label: "YouTube" },
+              { Icon: MessageCircle, href: siteContact.whatsappHref, label: "WhatsApp" },
+            ].map(({ Icon, href, label }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 hover:bg-gold hover:text-gold-foreground hover:border-gold transition"
+              >
+                <Icon className="h-4 w-4" />
               </a>
             ))}
           </div>

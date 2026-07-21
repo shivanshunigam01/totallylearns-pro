@@ -36,8 +36,11 @@ export function CourseCard({ course, index = 0 }: { course: Course; index?: numb
           <img
             src={course.image}
             alt=""
+            width={640}
+            height={400}
             className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
             loading="lazy"
+            decoding="async"
             draggable={false}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15" />

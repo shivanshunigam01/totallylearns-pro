@@ -1,8 +1,9 @@
 export const siteContact = {
-  phone: "+91 9315218872",
-  phoneHref: "tel:+919315218872",
-  email: "consultantriya2017@gmail.com",
-  emailHref: "mailto:consultantriya2017@gmail.com",
+  siteUrl: "https://totallylearns.com",
+  phone: "+91 9318436347",
+  phoneHref: "tel:+919318436347",
+  email: "totallylearns1307@gmail.com",
+  emailHref: "mailto:totallylearns1307@gmail.com",
   address: "Sector 4, Noida, Uttar Pradesh 201301",
   addressLines: ["Sector 4", "Noida, Uttar Pradesh 201301"],
   paymentUrl: "https://paypal.me/consultant2001",

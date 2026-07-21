@@ -59,7 +59,7 @@ function ContactPage() {
             {[
               { Icon: Mail, t: "Email", v: siteContact.email, href: siteContact.emailHref },
               { Icon: Phone, t: "Phone", v: siteContact.phone, href: siteContact.phoneHref },
-              { Icon: MessageCircle, t: "WhatsApp / chat", v: siteContact.phone, href: siteContact.phoneHref },
+              { Icon: MessageCircle, t: "WhatsApp / chat", v: siteContact.whatsapp, href: siteContact.whatsappHref },
               { Icon: MapPin, t: "Company address", v: siteContact.address, href: undefined },
             ].map((i) => (
               <div key={i.t} className="rounded-2xl border border-border bg-card p-6 shadow-soft flex items-center gap-4">

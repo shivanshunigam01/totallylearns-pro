@@ -1,11 +1,11 @@
 /** Local images in /public for reliable loading across all sections. */
 export const images = {
-  hero: "/hero.jpg",
-  about: "/images/about.jpg",
-  contact: "/images/contact.jpg",
-  voucher: "/images/voucher.jpg",
-  learning: "/images/learning.jpg",
-  classroom: "/images/classroom.jpg",
+  hero: "/hero.webp",
+  about: "/images/about.webp",
+  contact: "/images/contact.webp",
+  voucher: "/images/voucher.webp",
+  learning: "/images/learning.webp",
+  classroom: "/images/classroom.webp",
 } as const;
 
 export type Course = {
@@ -46,7 +46,7 @@ export const courses: Course[] = [
     price: 1299,
     originalPrice: 1599,
     gradient: "from-rose-800 via-red-900 to-slate-950",
-    image: "/images/courses/security-plus.png",
+    image: "/images/courses/security-plus.webp",
     short: "Launch your cybersecurity career with our ultimate CompTIA Security+ Certification Training. Get certified with hands-on labs.",
   },
   {
@@ -65,7 +65,7 @@ export const courses: Course[] = [
     price: 299,
     originalPrice: 399,
     gradient: "from-sky-700 via-blue-800 to-slate-950",
-    image: "/images/courses/az-900.png",
+    image: "/images/courses/az-900.webp",
     short: "Master cloud fundamentals with our ultimate AZ-900 certification training for Microsoft Azure Fundamentals.",
   },
   {
@@ -84,7 +84,7 @@ export const courses: Course[] = [
     price: 349,
     originalPrice: 499,
     gradient: "from-amber-600 via-orange-700 to-slate-950",
-    image: "/images/courses/aws-ccp.png",
+    image: "/images/courses/aws-ccp.webp",
     short: "Complete AWS Certified Cloud Practitioner certification training for beginners and cloud career starters.",
   },
   {
@@ -103,7 +103,7 @@ export const courses: Course[] = [
     price: 399,
     originalPrice: 499,
     gradient: "from-blue-700 via-indigo-800 to-slate-950",
-    image: "/images/courses/az-104.png",
+    image: "/images/courses/az-104.webp",
     short: "Master Azure administration with our ultimate AZ-104 certification training for Microsoft Azure Administrator.",
   },
   {
@@ -122,7 +122,7 @@ export const courses: Course[] = [
     price: 649,
     originalPrice: 899,
     gradient: "from-stone-800 via-amber-900 to-slate-950",
-    image: "/images/courses/cism.png",
+    image: "/images/courses/cism.webp",
     short: "Master information security management with our ultimate CISM certification course and advance into leadership roles.",
   },
   {
@@ -141,7 +141,7 @@ export const courses: Course[] = [
     price: 399,
     originalPrice: 599,
     gradient: "from-emerald-800 via-teal-900 to-slate-950",
-    image: "/images/courses/pmp.png",
+    image: "/images/courses/pmp.webp",
     short: "Master project management with our ultimate PMI PMP certification course — 35 PDUs online.",
   },
   {
@@ -160,7 +160,7 @@ export const courses: Course[] = [
     price: 499,
     originalPrice: 799,
     gradient: "from-slate-800 via-stone-900 to-slate-950",
-    image: "/images/courses/cisa.png",
+    image: "/images/courses/cisa.webp",
     short: "Master IT auditing with our ultimate CISA certification course. Get certified 100% online.",
   },
   {
@@ -178,7 +178,7 @@ export const courses: Course[] = [
     difficulty: "Intermediate",
     price: 299,
     gradient: "from-amber-700 via-yellow-800 to-stone-900",
-    image: "/images/courses/pl-300.png",
+    image: "/images/courses/pl-300.webp",
     short: "Master Power BI with our PL-300 certification training. Get certified as a Microsoft Data Analyst.",
   },
   {
@@ -197,7 +197,7 @@ export const courses: Course[] = [
     price: 650,
     originalPrice: 799,
     gradient: "from-rose-700 via-red-800 to-slate-950",
-    image: "/images/courses/csm.png",
+    image: "/images/courses/csm.webp",
     short: "Our Certified ScrumMaster Training provides the essential framework for leading high-performing Agile teams.",
   },
   {
@@ -216,7 +216,7 @@ export const courses: Course[] = [
     price: 699,
     originalPrice: 899,
     gradient: "from-teal-800 via-emerald-900 to-slate-950",
-    image: "/images/courses/data-science.png",
+    image: "/images/courses/data-science.webp",
     short: "Launch your career with our comprehensive Data Science certification course covering analytics end-to-end.",
   },
   {
@@ -235,7 +235,7 @@ export const courses: Course[] = [
     price: 349,
     originalPrice: 499,
     gradient: "from-emerald-700 via-teal-800 to-slate-950",
-    image: "/images/courses/tableau.png",
+    image: "/images/courses/tableau.webp",
     short: "Pass the Tableau Certified Data Analyst exam with confidence and build stunning interactive dashboards.",
   },
   {
@@ -254,7 +254,7 @@ export const courses: Course[] = [
     price: 499,
     originalPrice: 699,
     gradient: "from-cyan-800 via-sky-900 to-slate-950",
-    image: "/images/courses/ai-102.png",
+    image: "/images/courses/ai-102.webp",
     short: "Pass the AI-102 Azure AI Engineer Associate exam with confidence and design intelligent cloud solutions.",
   },
   {
@@ -273,7 +273,7 @@ export const courses: Course[] = [
     price: 599,
     originalPrice: 799,
     gradient: "from-violet-800 via-purple-900 to-slate-950",
-    image: "/images/courses/az-400.png",
+    image: "/images/courses/az-400.webp",
     short: "Pass the AZ-400 DevOps Engineer Expert exam with confidence and lead modern delivery pipelines.",
   },
   {
@@ -292,7 +292,7 @@ export const courses: Course[] = [
     price: 399,
     originalPrice: 499,
     gradient: "from-indigo-800 via-blue-900 to-slate-950",
-    image: "/images/courses/az-305.png",
+    image: "/images/courses/az-305.webp",
     short: "Position yourself as a senior cloud architect and lead digital transformation with AZ-305 training.",
   },
   {
@@ -311,7 +311,7 @@ export const courses: Course[] = [
     price: 449,
     originalPrice: 599,
     gradient: "from-orange-600 via-amber-700 to-slate-950",
-    image: "/images/courses/aws-sa.png",
+    image: "/images/courses/aws-sa.webp",
     short: "Pass the AWS Solutions Architect – Associate exam with confidence and design resilient cloud architectures.",
   },
   {
@@ -330,7 +330,7 @@ export const courses: Course[] = [
     price: 599,
     originalPrice: 799,
     gradient: "from-blue-800 via-sky-900 to-slate-950",
-    image: "/images/courses/pmi-rmp.png",
+    image: "/images/courses/pmi-rmp.webp",
     short: "Pass the PMI-RMP® exam with confidence. Act as a risk management professional on complex projects.",
   },
   {
@@ -349,7 +349,7 @@ export const courses: Course[] = [
     price: 599,
     originalPrice: 799,
     gradient: "from-sky-800 via-blue-900 to-slate-950",
-    image: "/images/courses/ccna.png",
+    image: "/images/courses/ccna.webp",
     short: "Build a solid foundation for advanced specializations in security, automation, and networking with CCNA.",
   },
   {
@@ -368,7 +368,7 @@ export const courses: Course[] = [
     price: 399,
     originalPrice: 599,
     gradient: "from-orange-700 via-amber-800 to-slate-950",
-    image: "/images/courses/pmi-acp.png",
+    image: "/images/courses/pmi-acp.webp",
     short: "Our PMI ACP Certification training provides comprehensive Agile skills for modern project delivery.",
   },
 ];
@@ -407,7 +407,7 @@ export const categories: Category[] = [
     icon: "Briefcase",
     count: 5,
     gradient: "from-amber-500 to-yellow-600",
-    image: "/images/business.jpg",
+    image: "/images/business.webp",
     children: [
       { name: "PMP", slug: "pmp" },
       { name: "PMI ACP", slug: "pmi-acp" },
@@ -420,7 +420,7 @@ export const categories: Category[] = [
     icon: "Settings2",
     count: 7,
     gradient: "from-stone-500 to-yellow-600",
-    image: "/images/tech.jpg",
+    image: "/images/tech.webp",
   },
   {
     slug: "devops",
@@ -428,7 +428,7 @@ export const categories: Category[] = [
     icon: "Infinity",
     count: 3,
     gradient: "from-emerald-500 to-teal-600",
-    image: "/images/devops.jpg",
+    image: "/images/devops.webp",
   },
   {
     slug: "it-networking",
@@ -436,7 +436,7 @@ export const categories: Category[] = [
     icon: "Network",
     count: 1,
     gradient: "from-stone-500 to-amber-600",
-    image: "/images/network.jpg",
+    image: "/images/network.webp",
   },
   {
     slug: "agile-management",
@@ -444,7 +444,7 @@ export const categories: Category[] = [
     icon: "Zap",
     count: 3,
     gradient: "from-yellow-500 to-amber-600",
-    image: "/images/kanban.jpg",
+    image: "/images/kanban.webp",
     children: [
       { name: "CSM", slug: "csm" },
       { name: "PMI ACP", slug: "pmi-acp" },
@@ -457,7 +457,7 @@ export const categories: Category[] = [
     icon: "Cloud",
     count: 9,
     gradient: "from-yellow-500 to-amber-600",
-    image: "/images/cloud.jpg",
+    image: "/images/cloud.webp",
     children: [
       { name: "AZ-900", slug: "az-900" },
       { name: "AZ-104", slug: "az-104" },
@@ -474,7 +474,7 @@ export const categories: Category[] = [
     icon: "BarChart3",
     count: 4,
     gradient: "from-amber-500 to-orange-600",
-    image: "/images/charts.jpg",
+    image: "/images/charts.webp",
     children: [
       { name: "Power BI", slug: "pl-300" },
       { name: "Tableau", slug: "tableau" },
@@ -487,7 +487,7 @@ export const categories: Category[] = [
     icon: "ShieldCheck",
     count: 4,
     gradient: "from-rose-500 to-red-600",
-    image: "/images/security.jpg",
+    image: "/images/security.webp",
     children: [
       { name: "Security+", slug: "comptia-security-plus" },
       { name: "CISA", slug: "cisa" },
@@ -500,7 +500,7 @@ export const categories: Category[] = [
     icon: "BadgeCheck",
     count: 1,
     gradient: "from-amber-400 to-yellow-500",
-    image: "/images/office.jpg",
+    image: "/images/office.webp",
   },
 ];
 
@@ -544,7 +544,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jul 12, 2026",
     readTime: "8 min",
     gradient: "from-amber-700 to-yellow-900",
-    image: "/images/blog-laptop.jpg",
+    image: "/images/blog-laptop.webp",
   },
   {
     slug: "2025-roadmap-pmp-cissp",
@@ -556,7 +556,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jul 05, 2026",
     readTime: "12 min",
     gradient: "from-slate-800 to-stone-950",
-    image: "/images/blog-career.jpg",
+    image: "/images/blog-career.webp",
   },
   {
     slug: "triple-threat-it-leader",
@@ -568,7 +568,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jun 28, 2026",
     readTime: "10 min",
     gradient: "from-emerald-800 to-slate-900",
-    image: "/images/about.jpg",
+    image: "/images/about.webp",
   },
   {
     slug: "aws-vs-azure-2026",
@@ -580,7 +580,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jun 18, 2026",
     readTime: "9 min",
     gradient: "from-sky-800 to-slate-900",
-    image: "/images/cloud.jpg",
+    image: "/images/cloud.webp",
   },
   {
     slug: "study-plan-security-plus",
@@ -592,7 +592,7 @@ export const blogPosts: BlogPost[] = [
     date: "Jun 10, 2026",
     readTime: "11 min",
     gradient: "from-rose-800 to-slate-950",
-    image: "/images/security.jpg",
+    image: "/images/security.webp",
   },
   {
     slug: "power-bi-career-switch",
@@ -604,7 +604,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 30, 2026",
     readTime: "7 min",
     gradient: "from-amber-800 to-stone-900",
-    image: "/images/analytics.jpg",
+    image: "/images/analytics.webp",
   },
 ];
 
@@ -625,7 +625,7 @@ export const testimonials: Testimonial[] = [
     company: "Accenture",
     stars: 5,
     initials: "AP",
-    avatar: "/images/avatar-1.jpg",
+    avatar: "/images/avatar-1.webp",
     quote:
       "Thanks to the PMP training from TotallyLearns, I not only cracked the exam but built a repeatable playbook for my team.",
   },
@@ -635,7 +635,7 @@ export const testimonials: Testimonial[] = [
     company: "Deloitte",
     stars: 5,
     initials: "SK",
-    avatar: "/images/avatar-2.jpg",
+    avatar: "/images/avatar-2.webp",
     quote:
       "The AWS course helped me pass the exam and land a role in three weeks. The material is dense but incredibly well-paced.",
   },
@@ -645,7 +645,7 @@ export const testimonials: Testimonial[] = [
     company: "IBM",
     stars: 5,
     initials: "JR",
-    avatar: "/images/avatar-3.jpg",
+    avatar: "/images/avatar-3.webp",
     quote:
       "I've taken certification prep everywhere. TotallyLearns is genuinely the only one that felt like a premium product.",
   },
@@ -655,7 +655,7 @@ export const testimonials: Testimonial[] = [
     company: "TCS",
     stars: 5,
     initials: "MI",
-    avatar: "/images/avatar-4.jpg",
+    avatar: "/images/avatar-4.webp",
     quote: "The Power BI track was the clearest I've ever seen. I recommend it to every analyst on my team.",
   },
   {
@@ -664,7 +664,7 @@ export const testimonials: Testimonial[] = [
     company: "Zalando",
     stars: 5,
     initials: "DW",
-    avatar: "/images/avatar-5.jpg",
+    avatar: "/images/avatar-5.webp",
     quote: "Their CISM course finally made governance click for me. Structured, modern, and refreshingly no-fluff.",
   },
   {
@@ -673,7 +673,7 @@ export const testimonials: Testimonial[] = [
     company: "MTN",
     stars: 5,
     initials: "NO",
-    avatar: "/images/avatar-6.jpg",
+    avatar: "/images/avatar-6.webp",
     quote: "Rolled TotallyLearns out to 40 engineers. Completion rates jumped 3x compared to our previous vendor.",
   },
 ];

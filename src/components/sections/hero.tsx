@@ -40,10 +40,10 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.05 }}
-            className="mt-6 font-display font-black text-[clamp(2.4rem,6vw,4.5rem)] leading-[1.02] tracking-tight text-foreground"
+            className="mt-6 font-display font-black text-[clamp(2.2rem,5.4vw,4.1rem)] leading-[1.05] tracking-tight text-foreground"
           >
-            Learn in-demand skills for{" "}
-            <span className="text-gradient-brand">tomorrow's jobs</span>.
+            Master in-demand skills with PMI, AWS, and Azure to unlock{" "}
+            <span className="text-gradient-brand">tomorrow's career opportunities</span>
           </motion.h1>
 
           <motion.p
@@ -133,7 +133,10 @@ export function Hero() {
               src={images.hero}
               alt="Professionals collaborating in a certification training session"
               className="h-full w-full object-cover"
+              width={1200}
+              height={1200}
               loading="eager"
+              fetchPriority="high"
               decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
