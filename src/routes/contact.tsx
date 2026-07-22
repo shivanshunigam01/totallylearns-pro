@@ -5,22 +5,36 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faqs, images } from "@/lib/mock-data";
 import { siteContact } from "@/lib/site-config";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, buildPageHead, webPageJsonLd } from "@/lib/seo";
+
+const TITLE = "Contact Totally Learns — Sales, Support & Corporate Training";
+const DESCRIPTION =
+  "Talk to the Totally Learns team about individual certification training, corporate programs and enterprise onboarding. We respond within 4 business hours.";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
-  head: () => ({
-    meta: [
-      { title: "Contact — TotallyLearns" },
-      { name: "description", content: "Talk to the TotallyLearns team about individual training, corporate programs and enterprise onboarding." },
-      { property: "og:title", content: "Contact TotallyLearns" },
-      { property: "og:description", content: "Get in touch with our sales and support team." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/contact",
+      keywords: "contact Totally Learns, certification training support, corporate training India",
+    }),
 });
 
 function ContactPage() {
   return (
     <SiteLayout>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: TITLE, description: DESCRIPTION, path: "/contact" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ]}
+      />
       <section className="bg-hero-mesh py-16 sm:py-24">
         <div className="container-page">
           <h1 className="font-display text-4xl sm:text-6xl font-black tracking-tight max-w-3xl">Let's talk about your <span className="text-gradient-brand">next certification</span>.</h1>

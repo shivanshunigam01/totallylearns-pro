@@ -152,9 +152,10 @@ export function SearchSuggest({
                   >
                     <img
                       src={course.image}
-                      alt=""
+                      alt={`${course.title} thumbnail`}
                       className="absolute inset-0 h-full w-full object-cover opacity-90"
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-black/25" />
                   </div>

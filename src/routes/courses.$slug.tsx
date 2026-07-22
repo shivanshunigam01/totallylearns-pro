@@ -23,6 +23,13 @@ import {
 } from "@/lib/course-details";
 import { formatCurrency } from "@/lib/utils";
 import { siteContact } from "@/lib/site-config";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  breadcrumbJsonLd,
+  buildPageHead,
+  courseJsonLd,
+  webPageJsonLd,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/courses/$slug")({
   loader: ({ params }) => {
@@ -31,16 +38,22 @@ export const Route = createFileRoute("/courses/$slug")({
     return { detail, related: getRelatedCourses(params.slug, 3) };
   },
   head: ({ loaderData }) => {
-    const title = loaderData?.detail.title ?? "Course";
-    const description = loaderData?.detail.excerpt ?? "TotallyLearns certification training.";
-    return {
-      meta: [
-        { title: `${title} — TotallyLearns` },
-        { name: "description", content: description },
-        { property: "og:title", content: `${title} — TotallyLearns` },
-        { property: "og:description", content: description },
-      ],
-    };
+    const detail = loaderData?.detail;
+    const title = detail ? `${detail.title} | Totally Learns` : "Course | Totally Learns";
+    const description =
+      detail?.excerpt ??
+      "Expert-led certification training from Totally Learns — PMP, AWS, Azure and more.";
+    const path = detail ? `/courses/${detail.slug}` : "/courses";
+    return buildPageHead({
+      title,
+      description,
+      path,
+      image: detail?.image,
+      type: "product",
+      keywords: detail
+        ? `${detail.title}, ${detail.category}, Totally Learns, certification training`
+        : undefined,
+    });
   },
   component: CourseDetailPage,
 });
@@ -50,9 +63,25 @@ function CourseDetailPage() {
   const stats = curriculumStats(detail.sections);
   const [sent, setSent] = useState(false);
   const hasDiscount = Boolean(detail.originalPrice && detail.originalPrice > detail.price);
+  const path = `/courses/${detail.slug}`;
 
   return (
     <SiteLayout>
+      <JsonLd
+        data={[
+          webPageJsonLd({
+            title: detail.title,
+            description: detail.excerpt,
+            path,
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Courses", path: "/courses" },
+            { name: detail.title, path },
+          ]),
+          courseJsonLd(detail),
+        ]}
+      />
       <section className="border-b border-border bg-muted/30">
         <div className="container-page py-5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <Link to="/" className="hover:text-[oklch(0.55_0.12_85)]">

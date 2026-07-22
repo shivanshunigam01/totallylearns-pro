@@ -5,17 +5,22 @@ import { SiteLayout } from "@/components/layout/site-layout";
 import { Statistics } from "@/components/sections/statistics";
 import { Testimonials } from "@/components/sections/testimonials";
 import { images } from "@/lib/mock-data";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, buildPageHead, webPageJsonLd } from "@/lib/seo";
+
+const TITLE = "About Totally Learns — Mission, Vision & Training Journey";
+const DESCRIPTION =
+  "Learn about Totally Learns — our mission, vision, and journey empowering professionals with PMP, AWS, Azure and cybersecurity certification training in 25+ countries.";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
-  head: () => ({
-    meta: [
-      { title: "About — TotallyLearns" },
-      { name: "description", content: "Learn about TotallyLearns — our mission, vision, and 15-year journey empowering professionals in 25+ countries." },
-      { property: "og:title", content: "About TotallyLearns" },
-      { property: "og:description", content: "Our mission: certification-first learning for professionals worldwide." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/about",
+      keywords: "about Totally Learns, TotallyLearns academy, certification training company",
+    }),
 });
 
 const timeline = [
@@ -29,6 +34,15 @@ const timeline = [
 function AboutPage() {
   return (
     <SiteLayout>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: TITLE, description: DESCRIPTION, path: "/about" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        ]}
+      />
       <section className="relative overflow-hidden bg-hero-mesh py-20 sm:py-28">
         <div className="container-page relative grid gap-10 lg:grid-cols-[1.2fr_1fr] items-center">
           <div>

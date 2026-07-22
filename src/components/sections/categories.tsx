@@ -27,7 +27,7 @@ export function Categories() {
                   className="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
                 >
                   <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl shadow-soft">
-                    <img src={c.image} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+                    <img src={c.image} alt={`${c.name} courses`} className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
                     <div className={`absolute inset-0 bg-gradient-to-br ${c.gradient} opacity-55 mix-blend-multiply`} />
                     <div className="absolute inset-0 grid place-items-center text-white">
                       <Icon className="h-6 w-6 drop-shadow" />

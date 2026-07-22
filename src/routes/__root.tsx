@@ -12,59 +12,13 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { siteContact } from "../lib/site-config";
+import { organizationJsonLd, websiteJsonLd, ogImageUrl } from "../lib/seo";
 
-const SITE_TITLE = "Totally Learns (TotallyLearns) — PMP, AWS & Azure Certification Training";
+const SITE_TITLE =
+  "Totally Learns (TotallyLearns) — PMP, AWS & Azure Certification Training";
 const SITE_DESCRIPTION =
   "Totally Learns (TotallyLearns) is a premium certification training platform for PMP, PMI, AWS, Azure, CISM and more. Learn in-demand skills and unlock tomorrow's career opportunities — trusted in 25+ countries.";
-const OG_IMAGE = `${siteContact.siteUrl}/images/logo.webp`;
-
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": ["Organization", "EducationalOrganization"],
-  name: "TotallyLearns",
-  alternateName: ["Totally Learns", "Totallylearns", "Totally Learns Academy"],
-  url: siteContact.siteUrl,
-  logo: OG_IMAGE,
-  image: OG_IMAGE,
-  email: siteContact.email,
-  telephone: siteContact.phone,
-  description: SITE_DESCRIPTION,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Sector 4",
-    addressLocality: "Noida",
-    addressRegion: "Uttar Pradesh",
-    postalCode: "201301",
-    addressCountry: "IN",
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: siteContact.phone,
-    contactType: "customer support",
-    email: siteContact.email,
-    areaServed: "IN",
-    availableLanguage: ["English", "Hindi"],
-  },
-  sameAs: [siteContact.whatsappHref.split("?")[0]],
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Totally Learns",
-  alternateName: ["TotallyLearns", "Totallylearns"],
-  url: siteContact.siteUrl,
-  inLanguage: "en-IN",
-  publisher: {
-    "@type": "Organization",
-    name: "TotallyLearns",
-  },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${siteContact.siteUrl}/courses?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
-};
+const OG_IMAGE = ogImageUrl();
 
 function NotFoundComponent() {
   return (
@@ -106,6 +60,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
@@ -134,41 +89,46 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
       { name: "author", content: "Totally Learns" },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
       { name: "googlebot", content: "index, follow" },
       { name: "theme-color", content: "#D4AF37" },
+      { name: "application-name", content: "Totally Learns" },
+      { name: "apple-mobile-web-app-title", content: "Totally Learns" },
+      { name: "format-detection", content: "telephone=no" },
       {
         name: "keywords",
         content:
           "Totally Learns, TotallyLearns, totally learns, PMP training, AWS certification, Azure certification, PMI, CISM, online certification courses India",
       },
-      { property: "og:title", content: "Totally Learns (TotallyLearns) — PMP, AWS & Azure Certification Training" },
-      {
-        property: "og:description",
-        content:
-          "Totally Learns offers premium PMP, AWS, Azure and cybersecurity certification training for professionals worldwide.",
-      },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Totally Learns" },
+      { property: "og:site_name", content: siteContact.siteName },
       { property: "og:url", content: siteContact.siteUrl },
       { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Totally Learns — Certification Training" },
-      {
-        name: "twitter:description",
-        content: "Search Totally Learns for PMP, AWS, Azure and career certification courses.",
-      },
+      { name: "twitter:site", content: siteContact.twitterHandle },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "canonical", href: siteContact.siteUrl },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "64x64" },
-      { rel: "shortcut icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/icon.png", type: "image/png", sizes: "512x512" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "dns-prefetch", href: "https://fonts.googleapis.com" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap",
@@ -189,11 +149,11 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
         />
       </head>
       <body className="bg-background text-foreground antialiased">

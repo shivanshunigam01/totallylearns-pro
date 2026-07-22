@@ -57,7 +57,7 @@ type CopyEntry = {
 };
 
 const curriculumById = curricula as Record<string, CurriculumEntry>;
-const copyById = courseCopy as Record<string, CopyEntry>;
+const copyById = courseCopy as unknown as Record<string, CopyEntry>;
 
 const sharedFaqs = [
   {

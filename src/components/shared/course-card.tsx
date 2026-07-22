@@ -35,7 +35,7 @@ export function CourseCard({ course, index = 0 }: { course: Course; index?: numb
         <div className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${course.gradient}`}>
           <img
             src={course.image}
-            alt=""
+            alt={`${course.title} course thumbnail`}
             width={640}
             height={400}
             className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"

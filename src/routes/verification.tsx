@@ -1,28 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BadgeCheck, Search, ShieldCheck, X } from "lucide-react";
 import { SiteLayout } from "@/components/layout/site-layout";
 import { Button } from "@/components/ui/button";
 import { siteContact } from "@/lib/site-config";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, buildPageHead, webPageJsonLd } from "@/lib/seo";
+
+const TITLE = "Certificate Verification — Totally Learns";
+const DESCRIPTION =
+  "Verify the authenticity of a Totally Learns course completion certificate by entering the certificate ID.";
 
 export const Route = createFileRoute("/verification")({
   component: VerificationPage,
-  head: () => ({
-    meta: [
-      { title: "Certificate Verification — TotallyLearns" },
-      { name: "description", content: "Verify the authenticity of a TotallyLearns certificate by entering the certificate ID." },
-      { property: "og:title", content: "Certificate Verification — TotallyLearns" },
-      { property: "og:description", content: "Verify a TotallyLearns certificate." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/verification",
+      keywords: "Totally Learns certificate verification, verify training certificate",
+    }),
 });
 
 function VerificationPage() {
   const [id, setId] = useState("");
   const [result, setResult] = useState<null | "valid" | "invalid">(null);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!id.trim()) return;
     setResult(id.trim().toLowerCase().startsWith("tl-") ? "valid" : "invalid");
@@ -30,6 +35,15 @@ function VerificationPage() {
 
   return (
     <SiteLayout>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: TITLE, description: DESCRIPTION, path: "/verification" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Verification", path: "/verification" },
+          ]),
+        ]}
+      />
       <section className="bg-hero-mesh py-16 sm:py-24">
         <div className="container-page max-w-3xl">
           <div className="text-xs font-bold uppercase tracking-[0.24em] text-[oklch(0.55_0.12_85)]">Trust & Authenticity</div>

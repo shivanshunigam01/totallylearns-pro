@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { matchesCourseQuery } from "@/lib/course-search";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, buildPageHead, webPageJsonLd } from "@/lib/seo";
 
 const PAGE_SIZE = 8;
 
@@ -15,6 +17,10 @@ type CoursesSearch = {
   q?: string;
   page?: number;
 };
+
+const TITLE = "All Courses — PMP, AWS, Azure & Cybersecurity | Totally Learns";
+const DESCRIPTION =
+  "Browse Totally Learns certification courses in cloud, cybersecurity, project management, DevOps and analytics. Exact USD pricing and expert-led training.";
 
 export const Route = createFileRoute("/courses/")({
   validateSearch: (search: Record<string, unknown>): CoursesSearch => {
@@ -31,18 +37,14 @@ export const Route = createFileRoute("/courses/")({
     };
   },
   component: CoursesPage,
-  head: () => ({
-    meta: [
-      { title: "Courses — TotallyLearns" },
-      {
-        name: "description",
-        content:
-          "Browse premium certification courses in cloud, cybersecurity, project management, DevOps and analytics.",
-      },
-      { property: "og:title", content: "Courses — TotallyLearns" },
-      { property: "og:description", content: "Browse premium certification courses at TotallyLearns." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/courses",
+      keywords:
+        "Totally Learns courses, PMP certification course, AWS training, Azure AZ-900, CompTIA Security+",
+    }),
 });
 
 function CoursesPage() {
@@ -115,6 +117,15 @@ function CoursesPage() {
 
   return (
     <SiteLayout>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: TITLE, description: DESCRIPTION, path: "/courses" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Courses", path: "/courses" },
+          ]),
+        ]}
+      />
       <section className="border-b border-border bg-muted/30">
         <div className="container-page py-6 flex items-center gap-2 text-sm text-muted-foreground">
           <Link to="/" className="hover:text-[oklch(0.55_0.12_85)]">

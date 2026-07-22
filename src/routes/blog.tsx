@@ -2,23 +2,38 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Clock, Search } from "lucide-react";
 import { SiteLayout } from "@/components/layout/site-layout";
 import { blogPosts } from "@/lib/mock-data";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, buildPageHead, webPageJsonLd } from "@/lib/seo";
+
+const TITLE = "Blog — Certification Insights & Career Playbooks | Totally Learns";
+const DESCRIPTION =
+  "Career playbooks, certification insights and industry news from the Totally Learns team — PMP, AWS, Azure, Security+ and more.";
 
 export const Route = createFileRoute("/blog")({
   component: BlogPage,
-  head: () => ({
-    meta: [
-      { title: "Blog — TotallyLearns" },
-      { name: "description", content: "Career playbooks, certification insights and industry news from the TotallyLearns team." },
-      { property: "og:title", content: "TotallyLearns Blog" },
-      { property: "og:description", content: "Career playbooks and certification insights." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/blog",
+      keywords: "Totally Learns blog, certification tips, PMP study guide, AWS vs Azure",
+      type: "article",
+    }),
 });
 
 function BlogPage() {
   const [featured, ...rest] = blogPosts;
   return (
     <SiteLayout>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: TITLE, description: DESCRIPTION, path: "/blog" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+          ]),
+        ]}
+      />
       <section className="bg-hero-mesh py-16 sm:py-24">
         <div className="container-page">
           <div className="text-xs font-bold uppercase tracking-[0.24em] text-[oklch(0.55_0.12_85)]">The Journal</div>
