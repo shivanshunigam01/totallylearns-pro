@@ -106,24 +106,26 @@ function CourseDetailPage() {
               {detail.title}
             </h1>
             <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-3xl">{detail.excerpt}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-              <span className="inline-flex items-center gap-1 text-[oklch(0.55_0.12_85)]">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-4 w-4 ${i < Math.round(detail.rating) ? "fill-gold text-gold" : "text-muted-foreground/40"}`}
-                  />
-                ))}
-                <b className="ml-1 text-foreground">{detail.rating.toFixed(1)}</b>
-              </span>
-              <span className="text-muted-foreground">
-                {detail.ratingCount.toLocaleString()} Ratings
-              </span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-muted-foreground">
-                {detail.studentsEnrolled.toLocaleString()} students
-              </span>
-            </div>
+            {detail.rating > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+                <span className="inline-flex items-center gap-1 text-[oklch(0.55_0.12_85)]">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-4 w-4 ${i < Math.round(detail.rating) ? "fill-gold text-gold" : "text-muted-foreground/40"}`}
+                    />
+                  ))}
+                  <b className="ml-1 text-foreground">{detail.rating.toFixed(1)}</b>
+                </span>
+                <span className="text-muted-foreground">
+                  {detail.ratingCount.toLocaleString()} Ratings
+                </span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-muted-foreground">
+                  {detail.studentsEnrolled.toLocaleString()} students
+                </span>
+              </div>
+            )}
 
             {/* Description */}
             <div className="mt-10 space-y-8">
@@ -228,35 +230,37 @@ function CourseDetailPage() {
               </div>
 
               {/* Reviews + inquiry */}
-              <div className="grid gap-8 lg:grid-cols-2">
-                <div>
-                  <h2 className="font-display text-2xl font-bold tracking-tight">Learner reviews</h2>
-                  <div className="mt-3 flex items-center gap-2 text-[oklch(0.55_0.12_85)]">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-gold text-gold" />
-                    ))}
-                    <span className="ml-1 text-foreground font-bold text-lg">{detail.rating.toFixed(1)}</span>
-                  </div>
-                  <div className="mt-6 space-y-4">
-                    {detail.reviews.map((r) => (
-                      <div key={r.name} className="rounded-2xl border border-border bg-card p-5 shadow-soft">
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="font-semibold">{r.name}</div>
-                          <div className="text-xs text-muted-foreground">{r.date}</div>
+              <div className={detail.reviews.length > 0 ? "grid gap-8 lg:grid-cols-2" : "max-w-xl"}>
+                {detail.reviews.length > 0 && (
+                  <div>
+                    <h2 className="font-display text-2xl font-bold tracking-tight">Learner reviews</h2>
+                    <div className="mt-3 flex items-center gap-2 text-[oklch(0.55_0.12_85)]">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="h-5 w-5 fill-gold text-gold" />
+                      ))}
+                      <span className="ml-1 text-foreground font-bold text-lg">{detail.rating.toFixed(1)}</span>
+                    </div>
+                    <div className="mt-6 space-y-4">
+                      {detail.reviews.map((r) => (
+                        <div key={r.name} className="rounded-2xl border border-border bg-card p-5 shadow-soft">
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="font-semibold">{r.name}</div>
+                            <div className="text-xs text-muted-foreground">{r.date}</div>
+                          </div>
+                          <div className="mt-1 flex gap-0.5">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`h-3.5 w-3.5 ${i < r.rating ? "fill-gold text-gold" : "text-muted-foreground/30"}`}
+                              />
+                            ))}
+                          </div>
+                          <p className="mt-3 text-sm text-foreground/80">{r.comment}</p>
                         </div>
-                        <div className="mt-1 flex gap-0.5">
-                          {Array.from({ length: 5 }).map((_, i) => (
-                            <Star
-                              key={i}
-                              className={`h-3.5 w-3.5 ${i < r.rating ? "fill-gold text-gold" : "text-muted-foreground/30"}`}
-                            />
-                          ))}
-                        </div>
-                        <p className="mt-3 text-sm text-foreground/80">{r.comment}</p>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div className="rounded-2xl border border-border bg-card p-6 shadow-soft h-fit">
                   <h2 className="font-display text-2xl font-bold tracking-tight">Get in touch with us</h2>

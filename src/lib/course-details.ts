@@ -1,6 +1,7 @@
 import { courses, type Course } from "@/lib/mock-data";
 import curricula from "@/lib/course-curricula.json";
 import courseCopy from "@/lib/course-copy.json";
+import { agileCourseContent } from "@/lib/agile-course-content";
 
 export type CurriculumSection = {
   title: string;
@@ -52,6 +53,9 @@ type CopyEntry = {
   audience?: string[];
   prerequisites?: string[];
   highlights?: string[];
+  outcomes?: string[];
+  practiceTests?: string;
+  faqs?: { q: string; a: string }[];
   duration?: string;
   students?: number;
 };
@@ -157,8 +161,10 @@ export function getCourseDetail(slug: string): CourseDetail | undefined {
   const course = getCourseBySlug(slug);
   if (!course) return undefined;
 
-  const curriculum = curriculumById[course.id];
-  const copy = copyById[course.id];
+  const agile = agileCourseContent[course.id];
+  const curriculum: Partial<CurriculumEntry> | undefined = agile ?? curriculumById[course.id];
+  const copy: CopyEntry | undefined = agile ?? copyById[course.id];
+  const courseFaqs = copy?.faqs ?? [];
   const base = defaultsFor(course);
 
   const description = pickList(copy?.description, base.description);
@@ -188,16 +194,16 @@ export function getCourseDetail(slug: string): CourseDetail | undefined {
     ...course,
     excerpt: copy?.excerpt || curriculum?.excerpt || course.short,
     duration: copy?.duration || curriculum?.duration || course.duration,
-    ratingCount: 4528,
+    ratingCount: course.rating > 0 ? 4528 : 0,
     studentsEnrolled: copy?.students || curriculum?.students || course.students,
     language: "English",
     access: "Lifetime access",
     mode: "Online classroom",
     certificate: true,
-    practiceTests: "20+ Practice Tests",
+    practiceTests: copy?.practiceTests ?? "20+ Practice Tests",
     description,
     learn,
-    outcomes: base.outcomes,
+    outcomes: pickList(copy?.outcomes, base.outcomes),
     audience,
     prerequisites,
     highlights: highlights.length
@@ -214,9 +220,10 @@ export function getCourseDetail(slug: string): CourseDetail | undefined {
         q: `Who should take the ${course.title}?`,
         a: audience.slice(0, 3).join(" ") || base.audience.join(" "),
       },
-      ...sharedFaqs,
+      ...courseFaqs,
+      ...sharedFaqs.filter((f) => !courseFaqs.some((c) => c.q === f.q)),
     ],
-    reviews: sharedReviews,
+    reviews: course.rating > 0 ? sharedReviews : [],
     instructorTitle: `${course.category} Expert`,
     instructorBio:
       "Expert-led platform empowering professionals with top-tier PMI, CompTIA, ISACA, and cloud certification training.",
