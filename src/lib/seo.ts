@@ -187,12 +187,14 @@ export function courseJsonLd(course: Course) {
     },
     educationalLevel: course.difficulty,
     inLanguage: "en",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: course.rating,
-      bestRating: 5,
-      ratingCount: Math.max(50, Math.round(course.students / 50)),
-    },
+    ...(course.rating > 0 && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: course.rating,
+        bestRating: 5,
+        ratingCount: Math.max(50, Math.round(course.students / 50)),
+      },
+    }),
   };
 }
 
